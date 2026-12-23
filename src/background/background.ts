@@ -49,10 +49,11 @@ export default defineExtensionEntry()
             if (IS_MV3) {
                 disposable.add(keepListeningToEvents())
             }
-            await Backend.boot()
             disposable.add(initializeOptions())
             redirectDownloadLinksToMe()
             receiveMessageFromContentScripts()
+            // it waits for an answer of the app, don't miss the requests of the pages in the meantime
+            await Backend.boot()
             console.log("ab dm extension loaded successfully")
         } catch (e) {
             console.log("extension loading fail", e)
