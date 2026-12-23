@@ -7,6 +7,7 @@ export function getBaseManifest() {
     const icon128="icons/icon-128.png"
     return {
         name: pkg.displayName,
+        short_name: "FDM",
         description: pkg.description,
         version: pkg.version,
         homepage_url:pkg.homepage,
@@ -31,7 +32,7 @@ export function getBaseManifest() {
 
 export function getBrowserActionInfo(){
     return  {
-        default_title: "Flix Download Manager",
+        default_title: "Flix Download Manager (FDM)",
         default_popup: "src/entrypoint/BrowserAction/index.html",
     }
 }
