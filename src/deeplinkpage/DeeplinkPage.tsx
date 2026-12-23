@@ -63,7 +63,7 @@ function DownloadChoices(props: { request: AddDownloadRequest }) {
 
 function DeeplinkPage() {
     const state = useDeeplinkRequest()
-    return <div data-theme="dark" className="min-h-screen bg-base-200">
+    return <div data-theme="flix" className="min-h-screen bg-base-200">
         <div className="max-w-xl mx-auto p-8 flex flex-col space-y-6">
             <div className="flex flex-row items-center space-x-4">
                 <AppIcon className="w-10 h-10"/>

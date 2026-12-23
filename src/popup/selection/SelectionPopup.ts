@@ -48,13 +48,13 @@ function createUi(position: PositionInPage, onAction: () => void, onCancel: () =
     .abdm {
         font-size: 12px;
         color: #aaaaaa;
-        background: linear-gradient(to bottom right, #2E3038, #171820);
+        background: linear-gradient(to bottom right, #1B1F2A, #0B0D12);
         display: flex;
         align-items: stretch;
         flex-direction: row;
         cursor: pointer;
         border-radius: 999px;
-        border: rgba(255,255,255,25%) solid 1px;
+        border: rgba(255,160,64,45%) solid 1px;
         overflow: hidden;
         user-select: none;
         box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 2px, rgba(0, 0, 0, 0.07) 0px 2px 4px, rgba(0, 0, 0, 0.07) 0px 4px 8px, rgba(0, 0, 0, 0.07) 0px 8px 16px, rgba(0, 0, 0, 0.07) 0px 16px 32px, rgba(0, 0, 0, 0.07) 0px 32px 64px;
@@ -80,7 +80,7 @@ function createUi(position: PositionInPage, onAction: () => void, onCancel: () =
         padding-bottom: 4px;
     }
     .abdm .download-btn:hover {
-        background: rgba(255, 255, 255, 25%);
+        background: rgba(255, 122, 0, 25%);
     }
     .abdm .close-btn {
         background: rgba(255, 255, 255, 5%);
@@ -93,7 +93,7 @@ function createUi(position: PositionInPage, onAction: () => void, onCancel: () =
         height: auto;
     }
     .abdm .close-btn:hover {
-        background: rgba(255, 255, 255, 25%);
+        background: rgba(255, 122, 0, 25%);
     }
     `;
     shadowRoot.appendChild(styleEl);

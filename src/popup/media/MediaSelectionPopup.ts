@@ -38,8 +38,8 @@ function createPopup() {
         gap: 8px;
         border-radius: 16px;
         padding: 6px 12px;
-        background: linear-gradient(to bottom right, #2E3038, #171820);
-        border: rgba(255,255,255,0.25) solid 1px;
+        background: linear-gradient(to bottom right, #1B1F2A, #0B0D12);
+        border: rgba(255,160,64,0.45) solid 1px;
         box-shadow: rgba(0,0,0,0.07) 0px 1px 2px, rgba(0,0,0,0.07) 0px 2px 4px, rgba(0,0,0,0.07) 0px 4px 8px;
         cursor: pointer;
         color: #aaaaaa;
@@ -71,8 +71,8 @@ function createPopup() {
         color: #fff;
       }
       .abdm-media-list {
-        background: linear-gradient(to bottom right, #2E3038, #171820);
-        border: rgba(255,255,255,0.25) solid 1px;
+        background: linear-gradient(to bottom right, #1B1F2A, #0B0D12);
+        border: rgba(255,160,64,0.45) solid 1px;
         border-radius: 16px;
         overflow: auto;
         color: #ccc;
@@ -81,6 +81,8 @@ function createPopup() {
         margin-top: 4px;
         display: none; /* start hidden */
         max-height: 50vh; /* scroll if too long */
+        color-scheme: dark;
+        scrollbar-width: thin;
       }
       .abdm-media-item {
         padding: 8px 12px;
@@ -95,7 +97,7 @@ function createPopup() {
         border-bottom: none;
       }
       .abdm-media-item:hover {
-        background: rgba(255,255,255,0.08);
+        background: rgba(255,122,0,0.18);
       }
       .abdm-item-title {
         font-weight: 500;

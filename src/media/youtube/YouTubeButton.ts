@@ -9,25 +9,25 @@ const STYLE = `
   :host { all: initial; position: absolute; z-index: 2147483000; direction: ltr; }
   * { box-sizing: border-box; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   .bar, .list {
-    background: linear-gradient(to bottom right, #2b1a12, #17110f);
-    border: 1px solid rgba(255, 170, 60, 0.45);
+    background: linear-gradient(to bottom right, #1B1F2A, #0B0D12);
+    border: 1px solid rgba(255, 160, 64, 0.45);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
     color: #fff;
     font-size: 13px;
   }
   .bar { display: flex; align-items: center; border-radius: 16px; overflow: hidden; width: max-content; margin-left: auto; }
   button { all: unset; box-sizing: border-box; cursor: pointer; }
-  button:focus-visible { outline: 2px solid #ffb03a; outline-offset: -2px; }
+  button:focus-visible { outline: 2px solid #FFA040; outline-offset: -2px; }
   .open { display: flex; align-items: center; gap: 6px; padding: 6px 4px 6px 10px; font-weight: 600; }
   .open img { width: 18px; height: 18px; }
-  .close { padding: 6px 12px 6px 6px; color: #bbb; }
-  .open:hover, .close:hover { color: #ffb03a; }
-  .list { margin-top: 4px; border-radius: 12px; overflow: auto; max-height: 300px; min-width: 150px; }
+  .close { padding: 6px 12px 6px 6px; color: #A9AFBF; }
+  .open:hover, .close:hover { color: #FFA040; }
+  .list { margin-top: 4px; border-radius: 12px; overflow: auto; max-height: 300px; min-width: 150px; color-scheme: dark; scrollbar-width: thin; }
   .list[hidden] { display: none; }
   .item { display: flex; width: 100%; justify-content: space-between; gap: 16px; padding: 8px 12px; }
   .item + .item { border-top: 1px solid rgba(255, 255, 255, 0.1); }
-  .item:hover, .item:focus-visible { background: rgba(255, 170, 60, 0.18); }
-  .type, .loading { color: #bbb; font-size: 11px; text-transform: uppercase; }
+  .item:hover, .item:focus-visible { background: rgba(255, 122, 0, 0.18); }
+  .type, .loading { color: #A9AFBF; font-size: 11px; text-transform: uppercase; }
   .loading { padding: 10px 12px; }
 `
 

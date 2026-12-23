@@ -138,7 +138,7 @@ const BrowserActionUi: React.FC<{
     vm: BrowserActionViewModel
 }> = observer((props) => {
     const vm = useViewModel(() => props.vm)
-    return <div data-theme="dark" className="m-auto w-max">
+    return <div data-theme="flix" className="m-auto w-max">
         <Header canReachable={vm.canReachable}/>
         <div className="bg-base-200 shadow">
             <PermissionsRequests/>
@@ -188,7 +188,7 @@ function EnableSection(
             <input
                 checked={props.enabled}
                 type="checkbox"
-                className="checkbox"/>
+                className="checkbox checkbox-primary"/>
         }
     />
 }
@@ -210,7 +210,7 @@ function SilentAddDownload(
             <input
                 checked={props.enabled}
                 type="checkbox"
-                className="checkbox"/>
+                className="checkbox checkbox-primary"/>
         }
     />
 }
@@ -294,7 +294,7 @@ function AutoCaptureSection(
         }
         right={
             <input checked={props.enabled} type="checkbox"
-                   className="checkbox"/>
+                   className="checkbox checkbox-primary"/>
         }
     />
 }

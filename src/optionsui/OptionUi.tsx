@@ -264,7 +264,7 @@ const App: React.FC<{
         vm.addEventListener(listener)
         return () => vm.removeEventListener(listener)
     });
-    return <div data-theme="dark" className="w-full max-w-96 mx-auto">
+    return <div data-theme="flix" className="w-full max-w-96 mx-auto">
         <Header/>
         <SettingsSection vm={vm}/>
         <Footer/>
@@ -434,7 +434,7 @@ function ShowPopupSection(
         }
         toggle={
             <input checked={props.value} onChange={event => props.toggle(event.target.checked)} type="checkbox"
-                   className="checkbox"/>
+                   className="checkbox checkbox-primary"/>
         }
         description={
             <div>{browser.i18n.getMessage("config_show_popups_description")}</div>
@@ -454,7 +454,7 @@ function ContextMenuEnabledSection(
         }
         toggle={
             <input checked={props.value} onChange={event => props.toggle(event.target.checked)} type="checkbox"
-                   className="checkbox"/>
+                   className="checkbox checkbox-primary"/>
         }
         description={
             <div>{browser.i18n.getMessage("config_context_menu_description")}</div>
@@ -478,7 +478,7 @@ function SilentDownloadSection(
             toggle={
                 <input checked={props.silentAddEnabled}
                        onChange={event => props.setSilentAddEnabled(event.target.checked)} type="checkbox"
-                       className="checkbox"/>
+                       className="checkbox checkbox-primary"/>
             }
             description={
                 <div>{browser.i18n.getMessage("config_silent_add_download_description")}</div>
@@ -569,7 +569,7 @@ function AutoCaptureSection(
         }
         toggle={
             <input checked={props.value} onChange={event => props.toggle(event.target.checked)} type="checkbox"
-                   className="checkbox"/>
+                   className="checkbox checkbox-primary"/>
         }
         description={
             <div className="flex flex-col">
@@ -899,7 +899,7 @@ function UseDeepLinkSection(
             toggle={
                 <input checked={props.useDeeplink} onChange={e => props.setUseDeeplink(e.target.checked)}
                        type="checkbox"
-                       className="checkbox"/>
+                       className="checkbox checkbox-primary"/>
             }
             description={
                 <div>
@@ -942,7 +942,7 @@ function UseDeepLinkSection(
                 <input checked={props.useDeeplinkChoicePage}
                        onChange={e => props.setUseDeeplinkChoicePage(e.target.checked)}
                        type="checkbox"
-                       className="checkbox"/>
+                       className="checkbox checkbox-primary"/>
             }
             description={
                 <div>
@@ -965,7 +965,7 @@ function SendCookiesSection(
         }
         toggle={
             <input checked={props.enabled} onChange={e => props.toggle(e.target.checked)} type="checkbox"
-                   className="checkbox"/>
+                   className="checkbox checkbox-primary"/>
         }
         description={
             <div>
