@@ -6,11 +6,13 @@ export type VideoQuality = {
     // must be the same as MediaQuality.id in the app
     id: string,
     title: string,
+    /** another name of this quality */
+    note?: string,
     extension: string,
 }
 
 const VIDEO_QUALITIES: (VideoQuality & { height: number })[] = [
-    {id: "2160", title: "2160p (4K)", height: 2160, extension: "mp4"},
+    {id: "2160", title: "2160p", note: "4K", height: 2160, extension: "mp4"},
     {id: "1440", title: "1440p", height: 1440, extension: "mp4"},
     {id: "1080", title: "1080p", height: 1080, extension: "mp4"},
     {id: "720", title: "720p", height: 720, extension: "mp4"},
@@ -66,7 +68,7 @@ export function createQualityList(availableHeights: number[]): VideoQuality[] {
         videos = VIDEO_QUALITIES.filter(q => q.height <= limit.height)
     }
     return [
-        ...videos.map(({id, title, extension}) => ({id, title, extension})),
+        ...videos.map(({height, ...quality}) => quality),
         ...AUDIO_QUALITIES,
     ]
 }

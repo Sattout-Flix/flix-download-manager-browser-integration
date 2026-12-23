@@ -13,6 +13,8 @@ import * as DateUtils from "~/utils/DateUtils";
 
 import {OnMediaInterceptedFromRequestListener} from "~/media/OnMediaInterceptedFromRequestListener";
 import {MEDIA_BLACKLIST_URLS} from "~/media/MediaBlackList";
+import {HLS_CONTENT_TYPES} from "~/media/HLSUtils";
+import {DASH_CONTENT_TYPES} from "~/media/DASHUtils";
 import {getContentLength, getContentType} from "~/utils/HeaderUtils";
 import {getFileExtension, getFileFromHeaders, getFileFromUrl} from "~/utils/URLUtils";
 import _ from "lodash";
@@ -83,42 +85,23 @@ export abstract class DownloadLinkInterceptor {
         return false
     }
 
-    protected isHLSRequest(
-        url: string,
-        requestHeaders: Headers,
-        responseHeaders: Headers,
-    ): InterceptedMediaResult | false {
-        // we only receive requests that have m3u8 so it should be fine
-        return {
-            type: "media",
-            mediaType: "hls",
-            url: url,
-            requestHeaders: requestHeaders,
-            responseHeaders: responseHeaders,
+    /** many sites have no extension in the link of their playlists, and some send a wrong content type */
+    protected getPlaylistType(url: string, responseHeaders: Headers): "hls" | "dash" | null {
+        const contentType = getContentType(responseHeaders)?.toLowerCase() ?? ""
+        const extension = getFileExtension(getFileFromUrl(url) ?? "").toLowerCase()
+        const isOneOf = (types: string[]) => types.some(type => contentType.startsWith(type))
+        if (extension === "m3u8" || isOneOf(HLS_CONTENT_TYPES)) {
+            return "hls"
         }
+        if (extension === "mpd" || isOneOf(DASH_CONTENT_TYPES)) {
+            return "dash"
+        }
+        return null
     }
 
-    protected isDirectMedia(
-        url: string,
-        requestHeaders: Headers,
-        responseHeaders: Headers,
-    ): InterceptedMediaResult | false {
-        const type = getContentType(responseHeaders)
-        if (!type) {
-            return false
-        }
-        for (const hlsType of ["video", "audio"]) {
-            if (type.startsWith(hlsType)) {
-                return {
-                    type: "media",
-                    mediaType: "http",
-                    url: url,
-                    requestHeaders: requestHeaders,
-                    responseHeaders: responseHeaders,
-                }
-            }
-        }
-        return false
+    protected isDirectMedia(responseHeaders: Headers) {
+        const type = getContentType(responseHeaders)?.toLowerCase() ?? ""
+        return type.startsWith("video") || type.startsWith("audio")
     }
 
     protected isInRegisteredFileFormats(fileExtension: string) {
@@ -303,6 +286,11 @@ export abstract class DownloadLinkInterceptor {
         browser.webRequest.onSendHeaders.addListener(
             (details) => {
                 this.setPendingRequest(details.requestId, details)
+                if (details.type === "main_frame") {
+                    this.onMediaDetectedListener?.onPageRequested(details.tabId, details.url)
+                } else if (details.type === "sub_frame") {
+                    this.onMediaDetectedListener?.onFrameRequested(details.tabId, details.frameId, details.parentFrameId)
+                }
             },
             filter,
             run(() => {
@@ -326,35 +314,15 @@ export abstract class DownloadLinkInterceptor {
                 if (!request) {
                     return
                 }
-                this.checkForDirectMedia(details, request.finalRequest)
+                this.checkForMedia(details, request)
             },
             {
-                types: ["media"],
+                types: ["media", "xmlhttprequest", "other"],
                 urls: ["*://*/*"],
             },
             [
                 "responseHeaders"
             ],
-        )
-        browser.webRequest.onResponseStarted.addListener(
-            (details) => {
-                const request = this.pendingRequests[details.requestId]
-                if (!request) {
-                    return
-                }
-                this.checkForHLS(details, request.finalRequest)
-            }, {
-                types: ["xmlhttprequest"],
-                urls: [
-                    "http://*/*.m3u8",
-                    "https://*/*.m3u8",
-                    "http://*/*.m3u8?*",
-                    "https://*/*.m3u8?*",
-                ],
-            },
-            [
-                "responseHeaders"
-            ]
         )
         browser.webRequest.onCompleted.addListener(
             (details) => {
@@ -620,24 +588,37 @@ export abstract class DownloadLinkInterceptor {
         this.onMediaDetectedListener = onMediaDetectedListener
     }
 
-    private checkForHLS(details: WebRequest.OnResponseStartedDetailsType, request: WebRequest.OnSendHeadersDetailsType) {
-        if (!this.shouldProcessMedia(details)) {
+    private async checkForMedia(
+        details: WebRequest.OnResponseStartedDetailsType,
+        request: InterceptedBrowserRequestWithResponse,
+    ) {
+        if (!inRange(details.statusCode, 200, 299)) {
             return
         }
-        const isHLS = this.isHLSRequest(
-            details.url,
-            getHeaders(request.requestHeaders),
-            getHeaders(details.responseHeaders),
-        );
-        if (isHLS) {
-            this.onMediaDetected(
-                details.tabId,
-                isHLS,
-            )
+        const responseHeaders = getHeaders(details.responseHeaders)
+        // the parts of a stream are also videos, but the page requests them by itself and not with a video element
+        const mediaType = this.getPlaylistType(details.url, responseHeaders)
+            ?? (details.type === "media" && this.isDirectMedia(responseHeaders) ? "http" : null)
+        // the minimum size is for files, a playlist is always small
+        if (!mediaType || !this.shouldProcessMedia(details, mediaType === "http")) {
+            return
         }
+        const tabId = details.tabId >= 0 ? details.tabId : await findTabOfWorker(details)
+        if (tabId === null) {
+            return
+        }
+        this.onMediaDetected(tabId, {
+            type: "media",
+            mediaType,
+            url: details.url,
+            initialUrl: request.initialRequest.url,
+            frameId: Math.max(details.frameId, 0),
+            requestHeaders: getHeaders(request.finalRequest.requestHeaders),
+            responseHeaders,
+        })
     }
 
-    private shouldProcessMedia(details: WebRequest.OnResponseStartedDetailsType | WebRequest.OnCompletedDetailsType) {
+    private shouldProcessMedia(details: WebRequest.OnResponseStartedDetailsType, checkSize: boolean) {
         if (!Configs.getLatestConfig().popupEnabled) {
             return false
         }
@@ -659,27 +640,10 @@ export abstract class DownloadLinkInterceptor {
         }
         // check file size minimum requirement
         const contentLength = getContentLength(getHeaders(details.responseHeaders))
-        if (!this.doWeAcceptThisFileSize(contentLength)) {
+        if (checkSize && !this.doWeAcceptThisFileSize(contentLength)) {
             return false
         }
         return true
-    }
-
-    private checkForDirectMedia(details: WebRequest.OnResponseStartedDetailsType, request: WebRequest.OnSendHeadersDetailsType) {
-        if (!this.shouldProcessMedia(details)) {
-            return
-        }
-        const isMedia = this.isDirectMedia(
-            details.url,
-            getHeaders(request.requestHeaders),
-            getHeaders(details.responseHeaders),
-        );
-        if (isMedia) {
-            this.onMediaDetected(
-                details.tabId,
-                isMedia,
-            )
-        }
     }
 
     private isInMediaBlackList(url: string) {
@@ -699,6 +663,22 @@ export abstract class DownloadLinkInterceptor {
         }
         tabInfo.url = tab.url
         tabInfo.title = tab.title
+    }
+}
+
+/** the service worker of a site makes the requests for all of its tabs, the browser doesn't tell for which one */
+async function findTabOfWorker(details: WebRequest.OnResponseStartedDetailsType): Promise<number | null> {
+    // chrome and firefox have different names for it
+    const {initiator, originUrl} = details as { initiator?: string, originUrl?: string }
+    try {
+        const {protocol, origin} = new URL(initiator ?? originUrl ?? "")
+        if (!protocol.startsWith("http")) {
+            return null // our own requests
+        }
+        const tabs = (await browser.tabs.query({})).filter(tab => tab.url?.startsWith(origin + "/"))
+        return (tabs.find(tab => tab.active) ?? tabs[0])?.id ?? null
+    } catch (e) {
+        return null
     }
 }
 

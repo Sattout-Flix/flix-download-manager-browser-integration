@@ -1,6 +1,10 @@
 import {getLinksFromSelection} from "~/utils/LinkExtractor";
 import * as selectionPopup from "~/popup/selection/SelectionPopup";
-import * as MediaPopup from "~/popup/media/MediaSelectionPopup";
+import {showMediaButton} from "~/media/button/MediaButton";
+import {startSendingVideoArea} from "~/media/button/VideoAreas";
+import {detectUnknownVideos} from "~/media/UnknownVideoDetector";
+import {MAX_PLAYLIST_SIZE} from "~/media/PlaylistSize";
+import {getContentLength} from "~/utils/HeaderUtils";
 import {debounce} from "~/utils/Debaunce";
 import * as mousePosition from "~/utils/MouseUtil"
 import * as HoldingKeyTracker from "~/utils/HoldingKeyTracker"
@@ -38,31 +42,57 @@ function shouldCreatePopup() {
     return lastSelectionConsumed && Configs.getLatestConfig().popupEnabled
 }
 
+// the background sends these as soon as we are connected, so don't wait for the init
+onMessage(DefinedCommands.LOCATE_VIDEO, () => startSendingVideoArea())
+onMessage(DefinedCommands.DOWNLOADABLE_MEDIA_DETECTED, (msg) => {
+    showMediaButton(msg.data.token, msg.data.media, (media) => {
+        addDownloads([
+            {
+                link: media.uri,
+                suggestedName: media.suggestedFullName ?? "",
+                type: media.type,
+                quality: media.quality,
+                stream: media.isStream,
+                downloadPage: media.pageUrl,
+                headers: media.requestHeaders ?? null,
+                description: null
+            }
+        ])
+    })
+})
+
+onMessage(DefinedCommands.FETCH_PLAYLIST, async (msg) => {
+    try {
+        const response = await fetch(msg.data)
+        const length = getContentLength(response.headers) ?? 0
+        return response.ok && length <= MAX_PLAYLIST_SIZE ? await response.text() : null
+    } catch (e) {
+        return null
+    }
+})
+
+const isYouTube = /(^|\.)youtube(-nocookie)?\.com$/.test(location.hostname)
+
 export default defineExtensionEntry()
     .withType(ContentScriptEntryType)
     .withInit(async () => {
+        if (!isYouTube) {
+            detectUnknownVideos((url, duration) => {
+                sendMessage(DefinedCommands.UNKNOWN_VIDEO_PLAYED, {url, duration}, "background")
+            })
+        }
+        if (window !== window.top) {
+            // frames only tell where their videos are
+            return
+        }
         try {
             mousePosition.boot()
             HoldingKeyTracker.boot()
             selectionPopup.setOnPopupClicked(async () => {
                 checkAndReportLinks()
             })
-            MediaPopup.setItemClickListener((media) => {
-                const addDownloadType = media.type
-                addDownloads([
-                    {
-                        link: media.uri,
-                        suggestedName: media.suggestedFullName ?? "",
-                        type: addDownloadType,
-                        downloadPage: location.href,
-                        headers: media.requestHeaders ?? null,
-                        description: null
-                    }
-                ])
-                MediaPopup.toggleList(false)
-            })
 
-            if (/(^|\.)youtube\.com$/.test(location.hostname)) {
+            if (isYouTube) {
                 bootYouTubeButton((videoLink, title, quality) => {
                     addDownloads([
                         {
@@ -133,9 +163,6 @@ export default defineExtensionEntry()
             })
             onMessage(DefinedCommands.CHECK_SELECTED_TEXT_FOR_LINKS, (msg) => {
                 checkAndReportLinks()
-            })
-            onMessage(DefinedCommands.DOWNLOADABLE_MEDIA_DETECTED, (msg) => {
-                MediaPopup.updatePopup(msg.data)
             })
         } catch (e) {
             console.log("failed to load ab-dm-extension", e)

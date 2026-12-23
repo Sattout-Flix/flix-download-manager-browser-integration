@@ -12,7 +12,7 @@ You don't have to download it from here: it comes with the app. Open *Tools*, th
 - **A download button on YouTube videos**, with every quality from 144p to 4K, MP3 and M4A
 - **Catches downloads** by their file type, and leaves out the sites you don't want
 - **Selected links**: select some text with links in it and download them all
-- **Videos and streams** on other pages
+- **A download button above the videos of other pages**, also when the player is in a frame. It finds HLS and DASH streams by themselves, also those with separate audio, and shows the qualities of the video it is on. Encrypted streams don't get one, as the app doesn't download them
 
 Press the extension's icon to switch each of them on or off. It talks to the app on your own computer, and to nobody else.
 

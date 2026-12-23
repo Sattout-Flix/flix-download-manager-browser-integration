@@ -188,9 +188,6 @@
   "abdm_notification_download_captured_silently": {
     "message": "Download captured silently"
   },
-  "download_media_title": {
-    "message": "Download With Flix"
-  },
   "config_capture_file_size_limit_kb": {
     "message": "Capture file size minimum (KB)"
   },
@@ -209,13 +206,13 @@
   "config_bypass_shortcut_description": {
     "message": "When auto-capture of download links is enabled, holding down the shortcut key and clicking on the download link uses the internal browser download method."
   },
-  "youtube_download": {
+  "video_download": {
     "message": "Download"
   },
-  "youtube_close": {
+  "video_close": {
     "message": "Hide the download button for this video"
   },
-  "youtube_loading": {
+  "video_loading": {
     "message": "Loading…"
   }
 }

@@ -20,7 +20,14 @@ export function getBaseManifest() {
         },
         content_scripts: [{
             matches: ["*://*/*"],
+            js: ["src/entrypoint/EarlyContentScript.ts"],
+            all_frames: true,
+            run_at: "document_start" as const,
+        }, {
+            matches: ["*://*/*"],
             js: ["src/entrypoint/ContentScript.ts"],
+            // many videos are in a frame of another site
+            all_frames: true,
         }],
         options_ui: {
             page: "src/entrypoint/OptionUi/index.html",
