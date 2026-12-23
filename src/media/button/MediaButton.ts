@@ -94,7 +94,7 @@ function update(onSelected: OnSelected) {
 }
 
 function showButton(player: Player, {getArea, media}: Target, onSelected: OnSelected) {
-    const mediaId = media.map(item => `${item.uri} ${item.quality} ${item.resolution}`).join("\n")
+    const mediaId = media.map(item => `${item.uri} ${item.quality} ${item.resolution} ${item.suggestedFullName}`).join("\n")
     let current = buttons.get(player)
     if (current?.mediaId === mediaId) {
         return

@@ -60,6 +60,9 @@ export class MediaRegistry implements OnMediaInterceptedFromRequestListener {
                 } else if (changeInfo.url && changeInfo.url.split("#")[0] !== requestedPage?.url) {
                     mediaOnTab?.onVisitedInDocument()
                 }
+                if (changeInfo.title) {
+                    mediaOnTab?.onTitleChanged()
+                }
             }
         )
         onMessage(DefinedCommands.UNKNOWN_VIDEO_PLAYED, ({data, sender}) => {

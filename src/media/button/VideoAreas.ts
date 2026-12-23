@@ -34,9 +34,26 @@ export function getAreaOfVideo(video: HTMLVideoElement): Area | null {
     return isBigEnough({width, height}) ? {x, y, width, height} : null
 }
 
+const SHADOW_ROOTS_INTERVAL = 2_000
+let shadowRoots: ShadowRoot[] = []
+let shadowRootsFoundAt = -Infinity
+
+/** some players are in a shadow root, which is not searched by the selectors of the document */
+function getShadowRoots(): ShadowRoot[] {
+    // it looks at all elements, so not each time
+    if (performance.now() - shadowRootsFoundAt > SHADOW_ROOTS_INTERVAL) {
+        const find = (root: Document | ShadowRoot): ShadowRoot[] => Array.from(root.querySelectorAll("*"))
+            .flatMap(({shadowRoot}) => shadowRoot ? [shadowRoot, ...find(shadowRoot)] : [])
+        shadowRoots = find(document)
+        shadowRootsFoundAt = performance.now()
+    }
+    return shadowRoots.filter(root => root.isConnected)
+}
+
 /** the videos of this document, the biggest one is the first */
 export function getVideos(): { element: HTMLVideoElement, info: VideoInfo }[] {
-    return Array.from(document.querySelectorAll("video"))
+    return [document, ...getShadowRoots()]
+        .flatMap(root => Array.from(root.querySelectorAll("video")))
         .flatMap(element => {
             const area = getAreaOfVideo(element)
             return area ? [{

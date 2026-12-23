@@ -1,3 +1,4 @@
+import {getNameFromTitle, isMeaningfulName} from "~/media/MediaName";
 import browser from "webextension-polyfill";
 import {sendMessage} from "webext-bridge/background";
 import {DefinedCommands} from "~/message/Commands";
@@ -126,6 +127,13 @@ export class MediaOnTab {
         this.visitIndex++
     }
 
+    /** many sites change their title after the video is requested */
+    onTitleChanged() {
+        if (Object.keys(this.currentMediaToProcess).length > 0) {
+            this.reloadList()
+        }
+    }
+
     getOrCreateProcessingMedia(uri: string) {
         const current = this.currentMediaToProcess[uri]
         if (typeof current === "object") {
@@ -224,7 +232,9 @@ export class MediaOnTab {
         }
         mediaToProcess.fileExtension = extension
         if (filenameWithExtension) {
-            mediaToProcess.name = getFileNameWithoutExtension(filenameWithExtension)
+            const name = getFileNameWithoutExtension(filenameWithExtension)
+            // the title of the page is better than an id
+            mediaToProcess.name = isMeaningfulName(name) ? name : undefined
         }
         mediaToProcess.size = getContentLength(responseHeaders) ?? undefined
         this.onMediaProcessed(mediaToProcess)
@@ -445,9 +455,8 @@ export class MediaOnTab {
         }
 
         const pageInfo = {
-            pageTitle: tabTitle,
+            pageTitle: getNameFromTitle(tabTitle) || new URL(tabUrl).hostname,
             pageUrl: tabUrl,
-            pageUrlHash: shortSafeHash(tabUrl, 6),
         }
         const media = Object.values(this.currentMediaToProcess)
         const downloadableMediaList = media
@@ -523,7 +532,6 @@ function createDownloadableMedia(
     pageInfo: {
         pageTitle: string
         pageUrl: string
-        pageUrlHash: string
     },
     isOld: boolean,
 ): DownloadableMedia[] {
@@ -551,21 +559,14 @@ function createDownloadableMedia(
     }
     const createItem = (
         {height, bandwidth}: Quality,
-        framerate?: number,
     ) => {
         const resolution = height ? createResolutionString(height) : undefined
-        const nameParts = [
-            name,
-            mediaLinkToProcess.name ? undefined : pageInfo.pageUrlHash,
-            resolution,
-            framerate ? `${framerate}fps` : undefined,
-        ]
         return {
             ...common,
             quality: type === "media" ? height?.toString() ?? "best" : undefined,
             resolution,
             bandwidth: bandwidth === undefined ? undefined : createBandwidthString(bandwidth),
-            suggestedFullName: nameParts.filter(Boolean).join("-") + "." + fileExtension,
+            suggestedFullName: `${name}.${fileExtension}`,
         }
     }
     if (qualities) {
@@ -575,7 +576,7 @@ function createDownloadableMedia(
     return [createItem({
         height: resolution && Math.min(resolution.width, resolution.height),
         bandwidth: myVariant?.bandwidth,
-    }, myVariant?.frameRate)]
+    })]
 }
 
 function createResolutionString(height: number) {
@@ -654,24 +655,4 @@ function resolveUrl(url: string, base: string) {
     } catch (e) {
         return url
     }
-}
-
-/**
- * Generates a short unique string based on a URL.
- * This helps when a user downloads multiple videos from the same website,
- * as the default file names might be identical. The generated string
- * serves as a postfix to differentiate the files.
- */
-function shortSafeHash(url: string, length = 6): string {
-    let hash = 0;
-    for (let i = 0; i < url.length; i++) {
-        // mix character codes with a prime to reduce collisions
-        hash = (hash * 31 + url.charCodeAt(i)) >>> 0;
-    }
-    let str = '';
-    for (let i = 0; i < length; i++) {
-        str = String.fromCharCode(97 + (hash % 26)) + str;
-        hash = Math.floor(hash / 26);
-    }
-    return str;
 }
