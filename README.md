@@ -1,38 +1,35 @@
-# Flix Download Manager Browser Extension
+**English** · [العربية](README.ar.md)
 
-A modified version of [AB Download Manager Browser Integration](https://github.com/amir1376/ab-download-manager-browser-integration),
-licensed under the [Apache License 2.0](LICENSE).
+<p align="center"><img src="docs/youtube.webp" alt="The download button on a YouTube video, with its list of qualities" width="860"></p>
 
-Main changes: new name, logo and identifiers, and a download button with quality selection on YouTube videos.
+<h1 align="center">Flix Download Manager Browser Extension</h1>
+<p align="center"><b>Hands the downloads of your browser over to <a href="https://github.com/Sattout-Flix/flix-download-manager">Flix Download Manager</a>.</b></p>
 
-You don't have to build it: it's included in the app, see `Tools > Install Browser Extension`.
+You don't have to download it from here: it comes with the app. Open *Tools*, then *Install Browser Extension*, and follow the three steps.
 
-## How To Build
-In order to build this extension locally:
-> I am developing this on `Windows` using `npm`, but it should have the same result on other build environments.
+## What it does
+
+- **A download button on YouTube videos**, with every quality from 144p to 4K, MP3 and M4A
+- **Catches downloads** by their file type, and leaves out the sites you don't want
+- **Selected links**: select some text with links in it and download them all
+- **Videos and streams** on other pages
+
+Press the extension's icon to switch each of them on or off. It talks to the app on your own computer, and to nobody else.
+
+## Build it yourself
+
+You need [Node.js](https://nodejs.org) 22.
+
 ```bash
-# install dependencies
-npm i
-
-# for firefox
-npm run pack:firefox
-# for chrome
-npm run pack:chrome
+npm ci
+npm run build:chrome    # the extension, in dist/chrome
+npm run pack:chrome     # the same as a zip
 ```
 
-The output zip file containing the extension will be placed at `./dist/<browser_name>.zip`.
+The `key` in the manifest gives the extension its ID, `lofpembkagoccmlmbmndjdodiiljbhgj`. The app is tied to that ID, so don't change it.
 
-## Repositories And Source Code
+## Credits and license
 
-There are multiple repositories related to the **AB Download Manager** project:
+A modified version of [AB Download Manager Browser Integration](https://github.com/amir1376/ab-download-manager-browser-integration) by [AmirHossein Abdolmotallebi](https://github.com/amir1376), under the [Apache License 2.0](LICENSE). What was changed: the name, logo, look and identifiers, and the download button on YouTube videos.
 
-| Repository                                                                                                 | Description                                                                   |
-|------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
-| [Main Application](https://github.com/amir1376/ab-download-manager)                                        | Contains the  **Application** that runs on your  **device**                   |
-| [Browser Integration](https://github.com/amir1376/ab-download-manager-browser-integration)  (You are here) | Contains the **Browser Extension** to be installed on your  **browser**       |
-| [Website](https://github.com/amir1376/ab-download-manager-website)                                         | Contains the **AB Download Manager** [website](https://abdownloadmanager.com) |
-
-I spent a lot of time to create this project.
-
-If you like my work, Please consider giving it a ⭐.
-Thanks ❤️
+The video in the picture is *Big Buck Bunny* by the [Blender Foundation](https://peach.blender.org) (CC BY 3.0). The extension has no ties to AB Download Manager, YouTube or Google.
