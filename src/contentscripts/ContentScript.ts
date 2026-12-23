@@ -13,6 +13,7 @@ import {addDownloads} from "~/contentscripts/AddDownloads";
 import {sendMessage} from "webext-bridge/content-script";
 import {DefinedCommands} from "~/message/Commands";
 import {defineExtensionEntry} from "~/utils/DefineExtensionEntry";
+import {bootYouTubeButton} from "~/media/youtube/YouTubeButton";
 import ContentScriptEntryType from "~/utils/EntryPointTypes/ContentScript/ContentScriptEntryType";
 
 const showPopupDelayed = debounce(500)
@@ -60,6 +61,22 @@ export default defineExtensionEntry()
                 ])
                 MediaPopup.toggleList(false)
             })
+
+            if (/(^|\.)youtube\.com$/.test(location.hostname)) {
+                bootYouTubeButton((videoLink, title, quality) => {
+                    addDownloads([
+                        {
+                            link: videoLink,
+                            suggestedName: `${title}.${quality.extension}`,
+                            type: "media",
+                            quality: quality.id,
+                            downloadPage: videoLink,
+                            headers: null,
+                            description: null,
+                        }
+                    ])
+                })
+            }
 
             document.addEventListener("selectionchange", () => {
                 lastSelectionConsumed = true

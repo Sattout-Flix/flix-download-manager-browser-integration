@@ -9,16 +9,16 @@
     "message": "Please first make a selection"
   },
   "context_menu_download_with_abdm": {
-    "message": "Download with AB DM"
+    "message": "Download with Flix"
   },
   "context_menu_download_selected_links_with_abdm": {
-    "message": "Download selected links with AB DM"
+    "message": "Download selected links with Flix"
   },
   "browser_action_popup_title": {
-    "message": "AB DM Quick Settings"
+    "message": "Flix Quick Settings"
   },
   "option_ui_title": {
-    "message": "AB Download Manager Extension"
+    "message": "Flix Download Manager Extension"
   },
   "connection_connected": {
     "message": "Connected"
@@ -66,7 +66,7 @@
     "message": "Add To Context Menu"
   },
   "config_context_menu_description": {
-    "message": "Add 'Download With ABDM` to context menu"
+    "message": "Add 'Download With Flix` to context menu"
   },
   "config_native_messaging_host": {
     "message": "Native Messaging"
@@ -129,16 +129,16 @@
     "message": "Ask before opening the app using deeplink"
   },
   "config_use_deeplink_choice_page_description": {
-    "message": "Show a page with a button to open AB Download Manager instead of opening the deeplink directly. some chromium browsers block deeplinks that are not triggered by a click, so this is enabled by default there."
+    "message": "Show a page with a button to open Flix Download Manager instead of opening the deeplink directly. some chromium browsers block deeplinks that are not triggered by a click, so this is enabled by default there."
   },
   "deeplink_page_title": {
-    "message": "Open AB Download Manager"
+    "message": "Open Flix Download Manager"
   },
   "deeplink_page_open_app": {
-    "message": "Download with AB Download Manager"
+    "message": "Download with Flix Download Manager"
   },
   "deeplink_page_description": {
-    "message": "Click the button below to send this download to AB Download Manager. Your browser may ask for permission to open it."
+    "message": "Click the button below to send this download to Flix Download Manager. Your browser may ask for permission to open it."
   },
   "deeplink_page_close": {
     "message": "Close"
@@ -168,7 +168,7 @@
     "message": "Test"
   },
   "note_about_app_must_be_installed_first": {
-    "message": "In order for this extension to work properly, make sure AB Download Manager is installed, if it doesn't..."
+    "message": "In order for this extension to work properly, make sure Flix Download Manager is installed, if it doesn't..."
   },
   "download_abdm_app": {
     "message": "Download The App"
@@ -183,13 +183,13 @@
     "message": "Project Source Code"
   },
   "abdm_notification_title": {
-    "message": "AB Download Manager"
+    "message": "Flix Download Manager"
   },
   "abdm_notification_download_captured_silently": {
     "message": "Download captured silently"
   },
   "download_media_title": {
-    "message": "Download With ABDM"
+    "message": "Download With Flix"
   },
   "config_capture_file_size_limit_kb": {
     "message": "Capture file size minimum (KB)"
@@ -208,5 +208,14 @@
   },
   "config_bypass_shortcut_description": {
     "message": "When auto-capture of download links is enabled, holding down the shortcut key and clicking on the download link uses the internal browser download method."
+  },
+  "youtube_download": {
+    "message": "Download"
+  },
+  "youtube_close": {
+    "message": "Hide the download button for this video"
+  },
+  "youtube_loading": {
+    "message": "Loading…"
   }
 }

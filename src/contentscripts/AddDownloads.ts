@@ -7,6 +7,10 @@ export async function addDownloads(downloadItems: Array<DownloadRequestItem>) {
     if (Configs.getLatestConfig().sendHeaders) {
         const headersOfLinks = await sendMessage(DefinedCommands.GET_HEADERS, downloadItems.map(i => i.link))
         downloadItems = downloadItems.map((value, index) => {
+            if (value.type === "media") {
+                // the app opens these links itself, don't give it the cookies of the user's account
+                return value
+            }
             // some download items might have headers so we use them instead
             return {
                 ...value,

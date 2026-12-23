@@ -16,9 +16,10 @@ export function getManifestForFirefox(): ManifestV2 {
         },
         browser_specific_settings: {
             gecko: {
-                id: "firefox-integration@abdownloadmanager.com",
+                id: "flix-download-manager@flixdm.local",
             }
         },
+        web_accessible_resources: ["icons/icon-48.png"],
         browser_action: getBrowserActionInfo(),
         permissions: [
             ...getHostPermissions(),

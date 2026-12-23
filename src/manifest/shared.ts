@@ -25,15 +25,13 @@ export function getBaseManifest() {
             page: "src/entrypoint/OptionUi/index.html",
             open_in_tab: true,
         },
-        web_accessible_resources:[
-        ]
     }
 }
 
 
 export function getBrowserActionInfo(){
     return  {
-        default_title: "AB Download Manager",
+        default_title: "Flix Download Manager",
         default_popup: "src/entrypoint/BrowserAction/index.html",
     }
 }

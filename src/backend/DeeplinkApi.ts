@@ -46,7 +46,7 @@ async function dispatchAddDownloadDeeplink(request: AddDownloadRequestWithExtraI
         }
     } catch {
         // Browser errors can include the URL and its encoded request headers.
-        throw new NetworkError("Could not sent deeplink to the AB Download Manager")
+        throw new NetworkError("Could not sent deeplink to the Flix Download Manager")
     }
 }
 
@@ -57,7 +57,7 @@ export class DeeplinkApi implements IAppApi {
                 await dispatchAddDownloadDeeplink(request)
                 return true
             } catch (e) {
-                console.warn("Could not open the AB Download Manager deeplink")
+                console.warn("Could not open the Flix Download Manager deeplink")
                 return false
             }
         })

@@ -1,9 +1,9 @@
 {
-  "name": "ab-download-manager-browser-integration",
+  "name": "flix-download-manager-browser-integration",
   "version": "1.6.0",
-  "displayName": "AB Download Manager Browser Integration",
+  "displayName": "Flix Download Manager",
   "author": "AmirHossein Abdolmotallebi",
-  "description": "Download files with AB Download Manager app",
+  "description": "Download files and videos with the Flix Download Manager app",
   "repository": "https://github.com/amir1376/ab-download-manager-browser-integration",
   "homepage": "https://abdownloadmanager.com",
   "private": true,

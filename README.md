@@ -1,19 +1,11 @@
+# Flix Download Manager Browser Extension
 
-<a href="https://addons.mozilla.org/en-US/firefox/addon/ab-download-manager/"><img src="https://img.shields.io/amo/v/ab-download-manager?label=Firefox&logo=firefoxbrowser" alt="Firefox Add-ons Version"></a>
-<a href="https://chromewebstore.google.com/detail/bbobopahenonfdgjgaleledndnnfhooj"> <img src="https://img.shields.io/chrome-web-store/v/bbobopahenonfdgjgaleledndnnfhooj?label=Chrome&logo=googlechrome" alt="Chrome Web Store Version"></a>
+A modified version of [AB Download Manager Browser Integration](https://github.com/amir1376/ab-download-manager-browser-integration),
+licensed under the [Apache License 2.0](LICENSE).
 
-# AB Download Manager Browser Integration Repository
+Main changes: new name, logo and identifiers, and a download button with quality selection on YouTube videos.
 
-> If you are looking for the main app repository, use [this link](https://github.com/amir1376/ab-download-manager).
-## Usage
-
-In order to use this extension you need to [install](https://abdownloadmanager.com/#download) AB Download Manager.
-
-### This extension does the following
-
-- Adds a `Download With AB DM` in browser's context menu
-- Automatically captures download links when the user wants to download the file from their browser
-- Show a `Download Selected` popup when the user selects some section of the page that contains links
+You don't have to build it: it's included in the app, see `Tools > Install Browser Extension`.
 
 ## How To Build
 In order to build this extension locally:

@@ -18,7 +18,11 @@ export default defineConfig(() => {
     },
     plugins: [
       react(),
-      EnvironmentPlugin(['EXTENSION_TARGET']),
+      EnvironmentPlugin({
+        EXTENSION_TARGET: undefined,
+        // "owner/repo" of the desktop app, used for the links in the settings page
+        FLIX_REPOSITORY: "_unset_/flix-download-manager",
+      }),
       webExtension({
         manifest: getManifest(),
           additionalInputs: {
