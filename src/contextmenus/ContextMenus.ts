@@ -1,10 +1,11 @@
+import {translate} from "~/utils/I18n";
 import browser from "webextension-polyfill";
 import * as Configs from "~/configs/Config"
 import {DownloadRequestItem, DownloadRequestHeaders} from "~/interfaces/DownloadRequestItem";
 import {sendMessage} from "webext-bridge/background"
 import {addDownload, getHeadersForUrl} from "~/background/actions";
 import {DefinedCommands} from "~/message/Commands";
-import {distinctUntilChanged, map} from "rxjs";
+import {distinctUntilChanged} from "rxjs";
 import {DisposablePossibleType} from "~/utils/disposable";
 import {isContextMenuAvailable} from "~/contextmenus/ContextMenuAvailabilityCheck";
 
@@ -20,14 +21,14 @@ async function recreateOptions(
     if (contextMenuEnabled) {
         browser.contextMenus.create({
             id: optionIds.downloadSelectedWithAbDm,
-            title: browser.i18n.getMessage("context_menu_download_selected_links_with_abdm"),
+            title: translate("context_menu_download_selected_links_with_abdm"),
             contexts: [
                 "selection"
             ]
         })
         browser.contextMenus.create({
             id: optionIds.downloadWithAbDm,
-            title: browser.i18n.getMessage("context_menu_download_with_abdm"),
+            title: translate("context_menu_download_with_abdm"),
             contexts: [
                 "link", "audio", "video", "image"
             ]
@@ -90,10 +91,12 @@ function createOnCLickHandlers() {
 
 function updateOptionsOnConfigChanges() {
     return Configs.getOnChanged()
-        .pipe(map(value => value.contextMenuEnabled))
-        .pipe(distinctUntilChanged())
-        .subscribe(async (enabled) => {
-            await recreateOptions(enabled)
+        // the titles change with the language too
+        .pipe(distinctUntilChanged((a, b) =>
+            a.contextMenuEnabled === b.contextMenuEnabled && a.language === b.language
+        ))
+        .subscribe(async (config) => {
+            await recreateOptions(config.contextMenuEnabled)
         })
 }
 

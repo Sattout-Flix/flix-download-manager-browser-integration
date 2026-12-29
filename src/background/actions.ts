@@ -1,3 +1,4 @@
+import {translate} from "~/utils/I18n";
 import {DownloadRequestHeaders, DownloadRequestItem} from "~/interfaces/DownloadRequestItem";
 import * as backend from "~/backend/Backend";
 import {AppApiError, NetworkError} from "~/backend/BackendError";
@@ -27,8 +28,8 @@ export async function addDownload(
                 browser.notifications?.create({
                     type: "basic",
                     iconUrl: browser.runtime.getURL("icons/icon-128.png"),
-                    title: browser.i18n.getMessage("abdm_notification_title"),
-                    message: browser.i18n.getMessage("abdm_notification_download_captured_silently")
+                    title: translate("abdm_notification_title"),
+                    message: translate("abdm_notification_download_captured_silently")
                 })
             } catch (e) {
                 console.log("can't send notifications")
@@ -69,14 +70,14 @@ async function usingBackend<T>(block: () => T) {
         return await block()
     } catch (e) {
         if (e instanceof AppApiError) {
-            const friendlyNote = browser.i18n.getMessage("connection_error_api_error")
+            const friendlyNote = translate("connection_error_api_error")
             const loggableReason = e.toLoggableString()
             await DialogUtils.showAlertInCurrentTab(
                 `${friendlyNote}\n${loggableReason}`
             )
         } else if (e instanceof NetworkError) {
             await DialogUtils.showAlertInCurrentTab(
-                browser.i18n.getMessage("connection_error_network_error")
+                translate("connection_error_network_error")
             )
         }
         console.log("Error when using backend api", e)

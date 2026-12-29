@@ -1,3 +1,4 @@
+import {LanguageSelect} from "~/components/LanguageSelect";
 import React, {ReactNode, useEffect, useMemo, useState} from "react";
 import "~/assets/css/styles.css"
 import {EventAwareViewModel, useViewModel} from "~/base/BaseViewModel";
@@ -12,7 +13,7 @@ import {sendMessage} from "webext-bridge/options"
 import {arrayEquals} from "~/utils/ArrayUtils";
 import browser from "webextension-polyfill";
 import Constants from "~/utils/Constants";
-import {applyDirection} from "~/utils/Direction";
+import {applyDirection, translate} from "~/utils/I18n";
 import classNames from "classnames";
 import {isBlank} from "~/utils/StringUtils";
 import AutoGrowingTextarea from "~/optionsui/AutoGrowingTextarea";
@@ -52,6 +53,7 @@ type ConfigsWithSomeSetters = Omit<WithSetters<Configs.Config>,
     | "setAllowPassDownloadIfAppNotRespond"
     | "setCloseNewTabIfItWasCaptured"
     | "setBypassShortcut"
+    | "setLanguage"
 >
 
 class ToolsViewModel extends EventAwareViewModel<ToolsViewModelEvent> implements ConfigsWithSomeSetters {
@@ -91,6 +93,9 @@ class ToolsViewModel extends EventAwareViewModel<ToolsViewModelEvent> implements
     protected cleanUp() {
         this.disposable.dispose()
     }
+
+    @observable
+    language!: Config["language"]
 
     @observable
     popupEnabled!: boolean
@@ -246,12 +251,12 @@ const App: React.FC<{
             if (event instanceof PortTestResult) {
                 let str = ""
                 if (event.isSuccess) {
-                    str += browser.i18n.getMessage(
+                    str += translate(
                         "config_port_connection_success",
                         [`${event.port}`]
                     )
                 } else {
-                    str += browser.i18n.getMessage(
+                    str += translate(
                         "config_port_connection_fail",
                         [`${event.port}`]
                     )
@@ -277,7 +282,7 @@ function Header() {
         <AppIcon className="w-14 h-14"/>
         <div className="flex flex-col gap-1">
             <span dir="ltr" className="fx-wordmark text-4xl self-start">FDM</span>
-            <span className="text-[#D6CFE2]">{browser.i18n.getMessage("option_ui_title")}</span>
+            <span className="text-[#D6CFE2]">{translate("option_ui_title")}</span>
         </div>
     </div>
 }
@@ -285,25 +290,25 @@ function Header() {
 function Footer() {
     return <div className="fx-card flex flex-col items-center gap-3 p-5 text-center text-muted">
         <span>
-            {browser.i18n.getMessage("note_about_app_must_be_installed_first")}
+            {translate("note_about_app_must_be_installed_first")}
             {" "}<a target="_blank"
                     className="btn btn-sm fx-btn ms-1"
                     href={Constants.downloadAppUrl}>
-            {<span>{browser.i18n.getMessage("download_abdm_app")
+            {<span>{translate("download_abdm_app")
             }</span>}
             </a>
         </span>
         <Divider/>
         <div>
             <span>❤️ | </span>
-            <span>{browser.i18n.getMessage("support_by_rating")}</span>
+            <span>{translate("support_by_rating")}</span>
         </div>
         <Divider/>
         <div className="flex flex-row flex-wrap space-x-4">
             <a target="_blank" className="link link-primary"
-               href={Constants.website}>{browser.i18n.getMessage("project_website")}</a>
+               href={Constants.website}>{translate("project_website")}</a>
             <a target="_blank" className="link link-primary"
-               href={Constants.repository}>{browser.i18n.getMessage("project_source_code")}</a>
+               href={Constants.repository}>{translate("project_source_code")}</a>
         </div>
     </div>
 }
@@ -316,7 +321,9 @@ const SettingsSection: React.FC<{ vm: ToolsViewModel }> = observer((props) => {
     return <div className="space-y-3">
         <div className="flex items-center gap-2 px-1 pt-2 text-base font-bold">
             <SettingsIcon className="w-5 h-5 text-secondary"/>
-            <span>{browser.i18n.getMessage("settings")}</span>
+            <span>{translate("settings")}</span>
+            <div className="flex-grow"></div>
+            <LanguageSelect/>
         </div>
 
         <div className={card}>
@@ -434,14 +441,14 @@ function ShowPopupSection(
 ) {
     return <OptionItem
         title={
-            <div>{browser.i18n.getMessage("config_show_popups")}</div>
+            <div>{translate("config_show_popups")}</div>
         }
         toggle={
             <input checked={props.value} onChange={event => props.toggle(event.target.checked)} type="checkbox"
                    className="fx-switch"/>
         }
         description={
-            <div>{browser.i18n.getMessage("config_show_popups_description")}</div>
+            <div>{translate("config_show_popups_description")}</div>
         }
     />
 }
@@ -454,14 +461,14 @@ function ContextMenuEnabledSection(
 ) {
     return <OptionItem
         title={
-            <div>{browser.i18n.getMessage("config_context_menu")}</div>
+            <div>{translate("config_context_menu")}</div>
         }
         toggle={
             <input checked={props.value} onChange={event => props.toggle(event.target.checked)} type="checkbox"
                    className="fx-switch"/>
         }
         description={
-            <div>{browser.i18n.getMessage("config_context_menu_description")}</div>
+            <div>{translate("config_context_menu_description")}</div>
         }
     />
 }
@@ -477,7 +484,7 @@ function SilentDownloadSection(
     return <div>
         <OptionItem
             title={
-                <div>{browser.i18n.getMessage("config_silent_add_download")}</div>
+                <div>{translate("config_silent_add_download")}</div>
             }
             toggle={
                 <input checked={props.silentAddEnabled}
@@ -485,14 +492,14 @@ function SilentDownloadSection(
                        className="fx-switch"/>
             }
             description={
-                <div>{browser.i18n.getMessage("config_silent_add_download_description")}</div>
+                <div>{translate("config_silent_add_download_description")}</div>
             }
         />
         <OptionItem
             className="ms-1 ps-4 border-s-2 border-primary/30"
             enabled={props.silentAddEnabled}
             title={
-                <div>{browser.i18n.getMessage("config_silent_start_download")}</div>
+                <div>{translate("config_silent_start_download")}</div>
             }
             toggle={
                 <input
@@ -511,7 +518,7 @@ function SilentDownloadSection(
                 />
             }
             description={
-                <div>{browser.i18n.getMessage("config_silent_start_download_description")}</div>
+                <div>{translate("config_silent_start_download_description")}</div>
             }
         />
     </div>
@@ -577,7 +584,7 @@ function AutoCaptureSection(
 
     return <OptionItem
         title={
-            <div>{browser.i18n.getMessage("config_auto_capture_links")}</div>
+            <div>{translate("config_auto_capture_links")}</div>
         }
         toggle={
             <input checked={props.value} onChange={event => props.toggle(event.target.checked)} type="checkbox"
@@ -585,7 +592,7 @@ function AutoCaptureSection(
         }
         description={
             <div className="flex flex-col">
-                <div>{browser.i18n.getMessage("config_auto_capture_links_description")}</div>
+                <div>{translate("config_auto_capture_links_description")}</div>
                 <div className="mt-2"/>
                 <AutoGrowingTextarea
                     dir="ltr"
@@ -600,14 +607,14 @@ function AutoCaptureSection(
                         <div
                             onClick={() => props.setFileTypes(props.defaultFileTypes)}
                             className="link link-primary text-xs self-start mt-1">
-                            {browser.i18n.getMessage("reset_to_default")}
+                            {translate("reset_to_default")}
                         </div>
                     )
                 }
                 <div className="mt-2"/>
-                <div>{browser.i18n.getMessage("config_auto_capture_links_file_extensions_description")}</div>
+                <div>{translate("config_auto_capture_links_file_extensions_description")}</div>
                 <div className="mt-3"/>
-                <div>{browser.i18n.getMessage("config_ignored_url_patterns")}</div>
+                <div>{translate("config_ignored_url_patterns")}</div>
                 <div className="mt-2"/>
                 <AutoGrowingTextarea
                     dir="ltr"
@@ -622,29 +629,29 @@ function AutoCaptureSection(
                         <div
                             onClick={() => props.setBlacklistedUrls(props.defaultBlacklistedUrls)}
                             className="link link-primary text-xs self-start mt-1">
-                            {browser.i18n.getMessage("reset_to_default")}
+                            {translate("reset_to_default")}
                         </div>
                     )
                 }
                 <div className="mt-2"/>
-                <div>{browser.i18n.getMessage("config_blacklisted_urls_description")}</div>
+                <div>{translate("config_blacklisted_urls_description")}</div>
                 <div className="mt-3"/>
                 <div className="flex flex-col space-y-2">
-                    <label>{browser.i18n.getMessage("config_capture_file_size_limit_kb")}</label>
+                    <label>{translate("config_capture_file_size_limit_kb")}</label>
                     <div className="flex items-center space-x-2">
                         <select
                             value={props.captureFileSizeMinimumKb}
                             onChange={(e) => props.setCaptureFileSizeMinimumKb(Number(e.target.value))}
                             className="select select-sm fx-field flex-1"
                         >
-                            <option value={0}>{browser.i18n.getMessage("config_size_no_limit")}</option>
+                            <option value={0}>{translate("config_size_no_limit")}</option>
                             <option value={102400}>100 MB</option>
                             <option value={512000}>500 MB</option>
                             <option value={1048576}>1 GB</option>
                         </select>
                     </div>
                     <div className="flex items-center space-x-2">
-                        <label className="text-sm">{browser.i18n.getMessage("config_size_custom_value")}</label>
+                        <label className="text-sm">{translate("config_size_custom_value")}</label>
                         <input
                             type="number"
                             min={0}
@@ -658,14 +665,14 @@ function AutoCaptureSection(
                 </div>
                 <div className="mt-2"/>
                 <div className="flex flex-col space-y-2">
-                    <label>{browser.i18n.getMessage("config_bypass_shortcut")}</label>
+                    <label>{translate("config_bypass_shortcut")}</label>
                     <ShortcutCapture
                         value={props.bypassShortcut}
                         defaultValue={props.defaultBypassShortcut}
                         onChange={props.setBypassShortcut}
                     />
                 </div>
-                <div>{browser.i18n.getMessage("config_bypass_shortcut_description")}</div>
+                <div>{translate("config_bypass_shortcut_description")}</div>
             </div>
         }
     />
@@ -712,7 +719,7 @@ function ShortcutCapture(
                 value={isCapturing ? normalizeShortcut(heldModifiers) : props.value}
                 placeholder={
                     isCapturing
-                        ? browser.i18n.getMessage("config_press_a_key")
+                        ? translate("config_press_a_key")
                         : props.value
                 }
                 onFocus={() => setIsCapturing(true)}
@@ -760,7 +767,7 @@ function ShortcutCapture(
         {
             isUnusableOnMac && (
                 <div className="text-warning">
-                    {browser.i18n.getMessage("config_bypass_shortcut_control_mac_warning")}
+                    {translate("config_bypass_shortcut_control_mac_warning")}
                 </div>
             )
         }
@@ -769,7 +776,7 @@ function ShortcutCapture(
                 <div
                     onClick={() => props.defaultValue !== undefined && props.onChange(props.defaultValue)}
                     className="link link-primary text-xs self-start mt-1">
-                    {browser.i18n.getMessage("reset_to_default")}
+                    {translate("reset_to_default")}
                 </div>
             )
         }
@@ -799,7 +806,7 @@ function HttpApiSection(
     return <div>
         <OptionItem
             title={
-                <div>{browser.i18n.getMessage("config_port")}</div>
+                <div>{translate("config_port")}</div>
             }
             toggle={
                 <>
@@ -816,20 +823,20 @@ function HttpApiSection(
                         }}
                         type="number" className="input input-sm fx-field w-28"/>
                     <button onClick={() => props.onRequestTestPort()} className="btn btn-sm fx-btn">
-                        {browser.i18n.getMessage("test")}
+                        {translate("test")}
                     </button>
                 </>
             }
             description={
                 <div>
-                    {browser.i18n.getMessage("config_port_description")}
+                    {translate("config_port_description")}
                 </div>
             }
         />
         <OptionItem
             className="ms-1 ps-4 border-s-2 border-primary/30"
             title={
-                <div>{browser.i18n.getMessage("config_api_key")}</div>
+                <div>{translate("config_api_key")}</div>
             }
             toggle={
                 <input
@@ -844,7 +851,7 @@ function HttpApiSection(
                 />
             }
             description={
-                <div>{browser.i18n.getMessage("config_api_key_description")}</div>
+                <div>{translate("config_api_key_description")}</div>
             }
         />
     </div>
@@ -860,19 +867,19 @@ function NativeMessagingSection(
     switch (props.isNativeMessagingReachable) {
         case NativeMessagingTestResult.Reachable:
             reachableContent = <div className="text-success font-bold">
-                {browser.i18n.getMessage("config_native_messaging_host_reachable")}
+                {translate("config_native_messaging_host_reachable")}
             </div>
             break;
         case NativeMessagingTestResult.NotReachable:
             reachableContent = <div className="text-warning font-bold">
-                {browser.i18n.getMessage("config_native_messaging_host_not_reachable")}
+                {translate("config_native_messaging_host_not_reachable")}
             </div>
             break;
         case NativeMessagingTestResult.PermissionNotGranted:
             reachableContent = <div
                 onClick={() => props.onRequestPermission()}
                 className="btn btn-sm btn-warning normal-case">
-                {browser.i18n.getMessage("config_native_messaging_grant_permission")}
+                {translate("config_native_messaging_grant_permission")}
             </div>
             break;
     }
@@ -880,12 +887,12 @@ function NativeMessagingSection(
     return <div>
         <OptionItem
             title={
-                <div>{browser.i18n.getMessage("config_native_messaging_host")}</div>
+                <div>{translate("config_native_messaging_host")}</div>
             }
             toggle={reachableContent}
             description={
                 <div>
-                    {browser.i18n.getMessage("config_native_messaging_host_description")}
+                    {translate("config_native_messaging_host_description")}
                 </div>
             }
         />
@@ -908,7 +915,7 @@ function UseDeepLinkSection(
         <OptionItem
             enabled={props.canChangeDeeplinkState}
             title={
-                <div>{browser.i18n.getMessage("config_use_deeplink")}</div>
+                <div>{translate("config_use_deeplink")}</div>
             }
             toggle={
                 <input checked={props.useDeeplink} onChange={e => props.setUseDeeplink(e.target.checked)}
@@ -917,14 +924,14 @@ function UseDeepLinkSection(
             }
             description={
                 <div>
-                    {browser.i18n.getMessage("config_use_deeplink_description")}
+                    {translate("config_use_deeplink_description")}
                 </div>
             }
         />
         <OptionItem
             enabled={useFallbackEnabled}
             title={
-                <div>{browser.i18n.getMessage("config_use_deeplink_as_fallback")}</div>
+                <div>{translate("config_use_deeplink_as_fallback")}</div>
             }
             toggle={
                 <input checked={props.useDeeplinkAsFallback}
@@ -942,13 +949,13 @@ function UseDeepLinkSection(
             }
             description={
                 <div>
-                    {browser.i18n.getMessage("config_use_deeplink_as_fallback_description")}
+                    {translate("config_use_deeplink_as_fallback_description")}
                 </div>
             }
         />
         <OptionItem
             title={
-                <div>{browser.i18n.getMessage("config_use_deeplink_choice_page")}</div>
+                <div>{translate("config_use_deeplink_choice_page")}</div>
             }
             toggle={
                 <input checked={props.useDeeplinkChoicePage}
@@ -958,7 +965,7 @@ function UseDeepLinkSection(
             }
             description={
                 <div>
-                    {browser.i18n.getMessage("config_use_deeplink_choice_page_description")}
+                    {translate("config_use_deeplink_choice_page_description")}
                 </div>
             }
         />
@@ -973,7 +980,7 @@ function SendCookiesSection(
 ) {
     return <OptionItem
         title={
-            <div>{browser.i18n.getMessage("config_send_cookies")}</div>
+            <div>{translate("config_send_cookies")}</div>
         }
         toggle={
             <input checked={props.enabled} onChange={e => props.toggle(e.target.checked)} type="checkbox"
@@ -981,7 +988,7 @@ function SendCookiesSection(
         }
         description={
             <div>
-                {browser.i18n.getMessage("config_send_cookies_descrption")}
+                {translate("config_send_cookies_descrption")}
             </div>
         }
     />
@@ -992,7 +999,7 @@ export default defineExtensionEntry()
     .withInit(async (ctx) => {
         applyDirection()
         const vm = new ToolsViewModel(ctx.getLatestConfig())
-        document.title = browser.i18n.getMessage("option_ui_title")
+        document.title = translate("option_ui_title")
         const container = document.getElementById("app")!
         createRoot(container).render(
             <App vm={vm}/>

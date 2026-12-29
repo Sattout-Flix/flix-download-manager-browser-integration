@@ -240,5 +240,11 @@
         "content": "$1"
       }
     }
+  },
+  "config_language": {
+    "message": "Language"
+  },
+  "config_language_auto": {
+    "message": "Browser language"
   }
 }

@@ -1,3 +1,4 @@
+import {LanguageSelect} from "~/components/LanguageSelect";
 import React, {ReactNode, useEffect, useState} from "react";
 import "~/assets/css/styles.css"
 import {BaseViewModel, useViewModel} from "~/base/BaseViewModel";
@@ -18,7 +19,7 @@ import {convertRxSubscriptionToDisposable} from "~/utils/DisposableUtils";
 import * as Permissions from "~/utils/Permissions";
 import Constants from "~/utils/Constants";
 import {ActiveDownloads} from "~/browseractionpopup/ActiveDownloads";
-import {applyDirection} from "~/utils/Direction";
+import {applyDirection, translate} from "~/utils/I18n";
 
 function getHttpHostname(url: string | undefined): string | null {
     if (!url) {
@@ -156,7 +157,7 @@ function MoreSettings() {
             window.close()
         }}
         left={
-            browser.i18n.getMessage("browser_action_more_settings")
+            translate("browser_action_more_settings")
         }
         right={
             <SettingsIcon className="w-5 h-5 text-secondary"/>
@@ -171,7 +172,7 @@ function Website() {
             browser.tabs.create({url: Constants.website})
             window.close()
         }}
-        left={browser.i18n.getMessage("project_website")}
+        left={translate("project_website")}
         right={<NextIcon className="w-5 h-5 text-secondary rtl:-scale-x-100"/>}
     />
 }
@@ -188,24 +189,24 @@ function Header(
         if (reachable === true) {
             return <div className={commonStyles + "text-success"}>
                 {dot}
-                {browser.i18n.getMessage("connection_connected")}
+                {translate("connection_connected")}
             </div>
         } else if (reachable === false) {
             return <div className={commonStyles + "text-error"}>
                 {dot}
-                {browser.i18n.getMessage("connection_not_connected")}
+                {translate("connection_not_connected")}
             </div>
         } else {
             return <div className={commonStyles + "text-muted"}>
                 {dot}
-                {browser.i18n.getMessage("connection_checking")}...
+                {translate("connection_checking")}...
             </div>
         }
     })
 
 
     return <div className="fx-hero p-4">
-        <div className="text-xs font-bold text-secondary">{browser.i18n.getMessage("browser_action_popup_title")}</div>
+        <div className="text-xs font-bold text-secondary">{translate("browser_action_popup_title")}</div>
         <div className="mt-1 flex items-center gap-2.5">
             <AppIcon className="w-9 h-9"/>
             <span dir="ltr" className="fx-wordmark text-[32px]">FDM</span>
@@ -233,6 +234,11 @@ const BrowserActionUi: React.FC<{
             />
         </div>
         <div className="fx-card overflow-hidden divide-y divide-white/5">
+            <div className="flex items-center gap-3 px-4 py-3 font-semibold">
+                <div>{translate("config_language")}</div>
+                <div className="flex-grow"></div>
+                <LanguageSelect/>
+            </div>
             <MoreSettings/>
             <Website/>
         </div>
@@ -264,7 +270,7 @@ function EnableSection(
 ) {
     return <OptionItem
         left={
-            <div>{browser.i18n.getMessage("config_show_popups")}</div>
+            <div>{translate("config_show_popups")}</div>
         }
         onClick={
             () => props.toggle(!props.enabled)
@@ -286,7 +292,7 @@ function SilentAddDownload(
 ) {
     return <OptionItem
         left={
-            <div>{browser.i18n.getMessage("config_silent_add_download")}</div>
+            <div>{translate("config_silent_add_download")}</div>
         }
         onClick={
             () => props.toggle(!props.enabled)
@@ -311,9 +317,9 @@ function IgnoreWebsiteSection(
     return <OptionItem
         left={
             <div className="flex flex-col min-w-0">
-                <div>{browser.i18n.getMessage("config_ignore_this_website")}</div>
+                <div>{translate("config_ignore_this_website")}</div>
                 <div dir="auto" className="truncate text-xs font-normal text-muted">
-                    {props.host ?? browser.i18n.getMessage("config_ignore_this_website_unavailable")}
+                    {props.host ?? translate("config_ignore_this_website_unavailable")}
                 </div>
             </div>
         }
@@ -360,8 +366,8 @@ function NativeMessagingPermission() {
             onClick={() => {
                 Permissions.requestNativeMessagingPermission()
             }}
-            title={browser.i18n.getMessage("config_native_messaging_host")}
-            description={browser.i18n.getMessage("config_native_messaging_grant_permission")}
+            title={translate("config_native_messaging_host")}
+            description={translate("config_native_messaging_grant_permission")}
         />}
     </>
 }
@@ -407,7 +413,7 @@ function AutoCaptureSection(
             () => props.toggle(!props.enabled)
         }
         left={
-            <div>{browser.i18n.getMessage("config_auto_capture_links")}</div>
+            <div>{translate("config_auto_capture_links")}</div>
         }
         right={
             <input checked={props.enabled} type="checkbox"

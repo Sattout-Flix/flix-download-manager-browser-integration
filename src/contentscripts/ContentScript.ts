@@ -1,3 +1,4 @@
+import {translate} from "~/utils/I18n";
 import {getLinksFromSelection} from "~/utils/LinkExtractor";
 import * as selectionPopup from "~/popup/selection/SelectionPopup";
 import {showMediaButton} from "~/media/button/MediaButton";
@@ -25,12 +26,12 @@ const showPopupDelayed = debounce(500)
 async function checkAndReportLinks() {
     const selection = window.getSelection();
     if (selection == null) {
-        alert(createAlertStringForMyExtension(browser.i18n.getMessage("popup_alert_nothing_selected")))
+        alert(createAlertStringForMyExtension(translate("popup_alert_nothing_selected")))
         return
     }
     let downloadItems = getLinksFromSelection(selection)
     if (downloadItems.length == 0) {
-        alert(createAlertStringForMyExtension(browser.i18n.getMessage("popup_alert_no_link_detected")))
+        alert(createAlertStringForMyExtension(translate("popup_alert_no_link_detected")))
         return
     }
     await addDownloads(downloadItems)

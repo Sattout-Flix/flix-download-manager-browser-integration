@@ -240,5 +240,11 @@
         "content": "$1"
       }
     }
+  },
+  "config_language": {
+    "message": "اللغة"
+  },
+  "config_language_auto": {
+    "message": "لغة المتصفح"
   }
 }

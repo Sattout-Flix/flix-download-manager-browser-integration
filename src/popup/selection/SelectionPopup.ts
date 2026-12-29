@@ -1,6 +1,6 @@
 import { PositionInPage } from "~/utils/MouseUtil";
 import browser from "webextension-polyfill";
-import {textDirection} from "~/utils/Direction";
+import {textDirection, translate} from "~/utils/I18n";
 
 const AB_DM_POPUP_CLASSNAME = "ab_dm_popup_class";
 let showingPopup = false;
@@ -41,7 +41,7 @@ function createUi(position: PositionInPage, onAction: () => void, onCancel: () =
 
     // Create shadow root
     const shadowRoot = el.attachShadow({ mode: "open" });
-    const downloadSelectedText = browser.i18n.getMessage("selection_popup_download_selected");
+    const downloadSelectedText = translate("selection_popup_download_selected");
     
     // Create style element using textContent to avoid CSP violation
     const styleEl = document.createElement("style");

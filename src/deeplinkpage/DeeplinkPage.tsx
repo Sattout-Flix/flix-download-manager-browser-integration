@@ -9,7 +9,7 @@ import type {AddDownloadRequest} from "~/interfaces/AddDownloadRequest";
 import {takeDeeplinkRequest} from "~/backend/DeeplinkRequestStore";
 import {createAddDownloadDeeplink} from "~/backend/DeeplinkUrl";
 import {z} from "~/utils/Zod";
-import {applyDirection} from "~/utils/Direction";
+import {applyDirection, translate} from "~/utils/I18n";
 
 type LoadResult = { status: "missing" } | { status: "ready", request: AddDownloadRequest }
 
@@ -48,15 +48,15 @@ async function closeThisTab() {
 
 function CloseButton() {
     return <button className="btn btn-ghost" onClick={closeThisTab}>
-        {browser.i18n.getMessage("deeplink_page_close")}
+        {translate("deeplink_page_close")}
     </button>
 }
 
 function DownloadChoices(props: { request: AddDownloadRequest }) {
     return <div className="fx-card p-5 flex flex-col space-y-4">
-        <p>{browser.i18n.getMessage("deeplink_page_description")}</p>
+        <p>{translate("deeplink_page_description")}</p>
         <a className="btn fx-btn h-11" href={createAddDownloadDeeplink(props.request)}>
-            {browser.i18n.getMessage("deeplink_page_open_app")}
+            {translate("deeplink_page_open_app")}
         </a>
         <CloseButton/>
     </div>
@@ -68,12 +68,12 @@ function DeeplinkPage() {
         <div className="max-w-xl mx-auto p-8 flex flex-col space-y-4">
             <div className="fx-hero flex items-center gap-4 p-5">
                 <AppIcon className="w-10 h-10"/>
-                <h1 className="text-xl font-bold">{browser.i18n.getMessage("deeplink_page_title")}</h1>
+                <h1 className="text-xl font-bold">{translate("deeplink_page_title")}</h1>
             </div>
             {state?.status === "ready" && <DownloadChoices request={state.request}/>}
             {state?.status === "missing" && <div className="fx-card p-5 flex flex-col space-y-4">
                 <p role="alert" className="text-error">
-                    {browser.i18n.getMessage("deeplink_page_unavailable")}
+                    {translate("deeplink_page_unavailable")}
                 </p>
                 <CloseButton/>
             </div>}
@@ -85,7 +85,7 @@ export default defineExtensionEntry()
     .withType(DeeplinkPageEntryType)
     .withInit(async () => {
         applyDirection()
-        document.title = browser.i18n.getMessage("deeplink_page_title")
+        document.title = translate("deeplink_page_title")
         const container = document.getElementById("app")!
         createRoot(container).render(<DeeplinkPage/>)
     })

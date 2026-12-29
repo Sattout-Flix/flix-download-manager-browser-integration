@@ -61,6 +61,8 @@ export const MAX_ALLOWED_PORT = 65535
  * otherwise the parse may fail!
  */
 const ConfigType = z.object({
+    // "auto" follows the language of the browser
+    language: z.enum(["auto", "en", "ar"]).catch("auto"),
     autoCaptureLinks: z.boolean().catch(true),
     popupEnabled: z.boolean().catch(() => {
         return !isMobile()

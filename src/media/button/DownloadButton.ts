@@ -1,3 +1,4 @@
+import {translate} from "~/utils/I18n";
 import browser from "webextension-polyfill";
 
 export type DownloadButtonItem = {
@@ -66,7 +67,7 @@ export class DownloadButton {
     readonly element = document.createElement("flix-download-button")
     private readonly root = this.element.attachShadow({mode: "closed"})
     private readonly openButton = createElement("button", "open")
-    private readonly label = createElement("span", "", browser.i18n.getMessage("video_download"))
+    private readonly label = createElement("span", "", translate("video_download"))
     private readonly list = createElement("div", "list")
     private readonly actions = new WeakMap<Element, () => void>()
 
@@ -80,7 +81,7 @@ export class DownloadButton {
         this.openButton.append(icon, this.label)
         this.openButton.setAttribute("aria-expanded", "false")
         const close = createElement("button", "close", "\u2715")
-        close.setAttribute("aria-label", browser.i18n.getMessage("video_close"))
+        close.setAttribute("aria-label", translate("video_close"))
         const bar = createElement("div", "bar")
         bar.append(this.openButton, close)
         this.list.hidden = true
@@ -116,7 +117,7 @@ export class DownloadButton {
     }
 
     setCount(count: number) {
-        const label = browser.i18n.getMessage("video_download")
+        const label = translate("video_download")
         this.label.textContent = count > 1 ? `${label} (${count})` : label
     }
 
@@ -130,7 +131,7 @@ export class DownloadButton {
     }
 
     showLoading() {
-        this.list.replaceChildren(createElement("div", "loading", browser.i18n.getMessage("video_loading")))
+        this.list.replaceChildren(createElement("div", "loading", translate("video_loading")))
     }
 
     showItems(items: DownloadButtonItem[]) {

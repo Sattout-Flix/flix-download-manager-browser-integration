@@ -1,3 +1,4 @@
+import {translate} from "~/utils/I18n";
 import React, {useEffect, useRef, useState} from "react";
 import browser from "webextension-polyfill";
 import {sendMessage} from "webext-bridge/popup";
@@ -61,14 +62,14 @@ export function ActiveDownloads() {
     return <div className="fx-card divide-y divide-white/5">
         {rows.slice(0, MAX_ROWS).map(row => <DownloadRow key={row.id} row={row}/>)}
         {rows.length > MAX_ROWS && <div className="px-4 py-2 text-xs text-muted">
-            {browser.i18n.getMessage("downloads_more", [String(rows.length - MAX_ROWS)])}
+            {translate("downloads_more", [String(rows.length - MAX_ROWS)])}
         </div>}
     </div>
 }
 
 function DownloadRow({row}: { row: Row }) {
     const details = row.waiting
-        ? browser.i18n.getMessage("downloads_waiting")
+        ? translate("downloads_waiting")
         : [
             row.size > 0 ? `${formatSize(row.downloaded)} / ${formatSize(row.size)}` : formatSize(row.downloaded),
             row.speed !== null ? `${formatSize(row.speed)}/s` : null,
