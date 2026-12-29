@@ -9,7 +9,13 @@ export default {
     extend: {
       container:{
         center:true,
-      }
+      },
+      fontFamily: {
+        sans: ["Archivo", '"Segoe UI"', "Roboto", "sans-serif"],
+      },
+      colors: {
+        muted: "#A9AFBF",
+      },
     },
   },
   plugins: [
@@ -32,10 +38,12 @@ export default {
           "base-200": "#12151D",
           "base-300": "#1B1F2A",
           "base-content": "#F2F3F7",
-          "info": "#4C9BFF",
-          "success": "#3DD68C",
-          "warning": "#FFC53D",
-          "error": "#FF6369",
+          "info": "#66A9FF",
+          "success": "#4ADE80",
+          "warning": "#FFB45E",
+          "error": "#F87171",
+          "--rounded-box": "1rem",
+          "--rounded-btn": "0.625rem",
         },
       },
     ],

@@ -95,7 +95,7 @@ function MoreSettings() {
             browser.i18n.getMessage("browser_action_more_settings")
         }
         right={
-            <SettingsIcon className="w-6 h-6"/>
+            <SettingsIcon className="w-5 h-5 text-secondary"/>
         }
     />
 
@@ -108,7 +108,7 @@ function Website() {
             window.close()
         }}
         left={browser.i18n.getMessage("project_website")}
-        right={<NextIcon className="w-6 h-6"/>}
+        right={<NextIcon className="w-5 h-5 text-secondary"/>}
     />
 }
 
@@ -119,30 +119,34 @@ function Header(
 ) {
     const reachable = props.canReachable
     let status = run(() => {
-        const commonStyles = "text-sm "
+        const commonStyles = "inline-flex items-center gap-1.5 rounded-full border border-white/[0.15] bg-[#20222C]/60 px-2.5 py-1 text-xs font-semibold "
+        const dot = <span className="h-1.5 w-1.5 rounded-full bg-current"/>
         if (reachable === true) {
-            return <div className={commonStyles + "text-green-500"}>
+            return <div className={commonStyles + "text-success"}>
+                {dot}
                 {browser.i18n.getMessage("connection_connected")}
             </div>
         } else if (reachable === false) {
-            return <div className={commonStyles + "text-red-500"}>
+            return <div className={commonStyles + "text-error"}>
+                {dot}
                 {browser.i18n.getMessage("connection_not_connected")}
             </div>
         } else {
-            return <div className={commonStyles + ""}>
+            return <div className={commonStyles + "text-muted"}>
+                {dot}
                 {browser.i18n.getMessage("connection_checking")}...
             </div>
         }
     })
 
 
-    return <div className="p-4 bg-base-200 flex flex-row items-center">
-        <AppIcon className="w-8 h-8"/>
-        <div className="min-w-[1rem] flex-1"/>
-        <div>
-            <span>{browser.i18n.getMessage("browser_action_popup_title")}</span>
-            {!isMobile() && status}
+    return <div className="fx-hero p-4">
+        <div className="text-xs font-bold text-secondary">{browser.i18n.getMessage("browser_action_popup_title")}</div>
+        <div className="mt-1 flex items-center gap-2.5">
+            <AppIcon className="w-9 h-9"/>
+            <span className="fx-wordmark text-[32px]">FDM</span>
         </div>
+        {!isMobile() && <div className="mt-3">{status}</div>}
     </div>
 }
 
@@ -150,22 +154,20 @@ const BrowserActionUi: React.FC<{
     vm: BrowserActionViewModel
 }> = observer((props) => {
     const vm = useViewModel(() => props.vm)
-    return <div data-theme="flix" className="m-auto w-max">
+    return <div data-theme="flix" className="w-[340px] max-w-[100vw] bg-base-100 p-3 space-y-3 text-sm">
         <Header canReachable={vm.canReachable}/>
-        <div className="bg-base-200 shadow">
+        <div className="fx-card overflow-hidden divide-y divide-white/5">
             <PermissionsRequests/>
             <AutoCaptureSection enabled={vm.autoCaptureLinks} toggle={(v) => vm.setAutoCaptureLinks(v)}/>
             <EnableSection enabled={vm.popupEnabled} toggle={(v) => vm.setPopupEnabled(v)}/>
             <SilentAddDownload enabled={vm.silentAddDownload} toggle={(v) => vm.setSilentAddDownload(v)}/>
+        </div>
+        <div className="fx-card overflow-hidden divide-y divide-white/5">
             <MoreSettings/>
             <Website/>
         </div>
     </div>
 })
-
-function Divider() {
-    return <div className="w-full bg-base-content/20 h-px"/>
-}
 
 function OptionItem(
     props: {
@@ -175,10 +177,10 @@ function OptionItem(
     }
 ) {
     return <div onClick={props.onClick}
-                className="flex flex-col space-y-4 hover:bg-primary/10 transition-colors select-none px-4 py-4">
+                className="flex flex-col px-4 py-3 cursor-pointer select-none font-semibold hover:bg-white/5 transition-colors">
         <div className="flex flex-row items-center">
             {props.left}
-            <div className="flex-grow min-w-[1rem]"></div>
+            <div className="flex-grow min-w-[0.75rem]"></div>
             {props.right}
         </div>
     </div>
@@ -201,7 +203,7 @@ function EnableSection(
             <input
                 checked={props.enabled}
                 type="checkbox"
-                className="checkbox checkbox-primary"/>
+                className="fx-switch"/>
         }
     />
 }
@@ -223,7 +225,7 @@ function SilentAddDownload(
             <input
                 checked={props.enabled}
                 type="checkbox"
-                className="checkbox checkbox-primary"/>
+                className="fx-switch"/>
         }
     />
 }
@@ -281,13 +283,13 @@ function PermissionButton(
             <span>
                 {props.title}
             </span>
-                <span className="text-warning">
+                <span className="text-xs text-warning">
                 {props.description}
             </span>
             </div>
         }
         right={
-            <NextIcon className="w-6 h-6"/>
+            <NextIcon className="w-5 h-5"/>
         }
     />
 }
@@ -307,7 +309,7 @@ function AutoCaptureSection(
         }
         right={
             <input checked={props.enabled} type="checkbox"
-                   className="checkbox checkbox-primary"/>
+                   className="fx-switch"/>
         }
     />
 }

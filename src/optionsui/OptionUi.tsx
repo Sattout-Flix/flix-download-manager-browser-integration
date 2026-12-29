@@ -264,7 +264,7 @@ const App: React.FC<{
         vm.addEventListener(listener)
         return () => vm.removeEventListener(listener)
     });
-    return <div data-theme="flix" className="w-full max-w-96 mx-auto">
+    return <div data-theme="flix" className="w-full max-w-3xl mx-auto p-4 sm:p-6 space-y-4 text-sm">
         <Header/>
         <SettingsSection vm={vm}/>
         <Footer/>
@@ -272,18 +272,21 @@ const App: React.FC<{
 })
 
 function Header() {
-    return <div className="p-4 flex flex-col justify-center items-center space-y-4">
-        <AppIcon className="w-16 h-16"/>
-        <span>{browser.i18n.getMessage("option_ui_title")}</span>
+    return <div className="fx-hero flex items-center gap-4 px-6 py-5">
+        <AppIcon className="w-14 h-14"/>
+        <div className="flex flex-col gap-1">
+            <span className="fx-wordmark text-4xl">FDM</span>
+            <span className="text-[#D6CFE2]">{browser.i18n.getMessage("option_ui_title")}</span>
+        </div>
     </div>
 }
 
 function Footer() {
-    return <div className="p-4 flex flex-col justify-center items-center space-y-4">
-        <span className="">
+    return <div className="fx-card flex flex-col items-center gap-3 p-5 text-center text-muted">
+        <span>
             {browser.i18n.getMessage("note_about_app_must_be_installed_first")}
             {" "}<a target="_blank"
-                    className="link link-primary"
+                    className="btn btn-sm fx-btn ml-1"
                     href={Constants.downloadAppUrl}>
             {<span>{browser.i18n.getMessage("download_abdm_app")
             }</span>}
@@ -308,13 +311,14 @@ const SettingsSection: React.FC<{ vm: ToolsViewModel }> = observer((props) => {
     const vm = props.vm
     const isMobileTarget = isMobile();
     const contextMenuAvailable = isContextMenuAvailable();
-    return <div className="bg-base-200">
-        <div className="p-4 flex flex-row flex-nowrap items-center space-x-4">
-            <SettingsIcon className="w-8 h-8"/>
+    const card = "fx-card px-5 py-1 divide-y divide-white/5"
+    return <div className="space-y-3">
+        <div className="flex items-center gap-2 px-1 pt-2 text-base font-bold">
+            <SettingsIcon className="w-5 h-5 text-secondary"/>
             <span>{browser.i18n.getMessage("settings")}</span>
         </div>
 
-        <div className="p-4 bg-base-200 shadow">
+        <div className={card}>
             <AutoCaptureSection
                 value={vm.autoCaptureLinks}
                 toggle={(v) => vm.setAutoCaptureLinks(v)}
@@ -330,13 +334,12 @@ const SettingsSection: React.FC<{ vm: ToolsViewModel }> = observer((props) => {
                 defaultBypassShortcut={vm.defaultConfig.bypassShortcut}
                 setBypassShortcut={(v) => vm.setShortCut(v)}
             />
-            <Divider/>
+        </div>
+        <div className={card}>
             <ShowPopupSection value={vm.popupEnabled} toggle={(v) => vm.setPopupEnabled(v)}/>
-            <Divider/>
             {
                 contextMenuAvailable && <>
                     <ContextMenuEnabledSection value={vm.contextMenuEnabled} toggle={(v) => vm.setContextMenuEnabled(v)}/>
-                    <Divider/>
                 </>
             }
             <SilentDownloadSection
@@ -345,9 +348,9 @@ const SettingsSection: React.FC<{ vm: ToolsViewModel }> = observer((props) => {
                 silentStartEnabled={vm.silentStartDownload}
                 setSilentStartEnabled={(v) => vm.setSilentStartDownload(v)}
             />
+        </div>
             {
-                !isMobileTarget && <>
-                    <Divider/>
+                !isMobileTarget && <div className={card}>
                     <NativeMessagingSection
                         isNativeMessagingReachable={vm.nativeMessagingAvailable}
                         onRequestPermission={
@@ -362,7 +365,6 @@ const SettingsSection: React.FC<{ vm: ToolsViewModel }> = observer((props) => {
                             }
                         }
                     />
-                    <Divider/>
                     <HttpApiSection
                         port={vm.port}
                         setPort={(p) => vm.setPort(p)}
@@ -370,9 +372,9 @@ const SettingsSection: React.FC<{ vm: ToolsViewModel }> = observer((props) => {
                         setApiKey={(p) => vm.setApiKey(p)}
                         onRequestTestPort={() => vm.testHttpPort()}
                     />
-                </>
+                </div>
             }
-            <Divider/>
+        <div className={card}>
             <UseDeepLinkSection
                 canChangeDeeplinkState={!isMobileTarget}
                 useDeeplink={vm.useDeeplink}
@@ -382,14 +384,15 @@ const SettingsSection: React.FC<{ vm: ToolsViewModel }> = observer((props) => {
                 useDeeplinkChoicePage={vm.useDeeplinkChoicePage}
                 setUseDeeplinkChoicePage={(v) => vm.setUseDeeplinkChoicePage(v)}
             />
-            <Divider/>
+        </div>
+        <div className={card}>
             <SendCookiesSection enabled={vm.sendHeaders} toggle={(v) => vm.setSendHeaders(v)}/>
         </div>
     </div>
 })
 
 function Divider() {
-    return <div className="w-full bg-base-content/20 h-px my-4"/>
+    return <div className="w-full h-px bg-white/5"/>
 }
 
 function OptionItem(
@@ -403,19 +406,19 @@ function OptionItem(
 ) {
     const enabled = props.enabled ?? true
     const className = props.className ?? ""
-    return <div className={className}>
+    return <div className={classNames("py-4", className)}>
         <div className={
                  classNames(
-                     "flex flex-col space-y-4",
+                     "flex flex-col space-y-1.5",
                      enabled ? "" : "cursor-not-allowed opacity-50",
                  )
              }>
-            <div className="flex flex-row items-center">
+            <div className="flex flex-row flex-wrap items-center gap-2 font-semibold">
                 {props.title}
                 <div className="flex-grow"></div>
                 {props.toggle}
             </div>
-            <div className="opacity-80">
+            <div className="text-[13px] leading-relaxed text-muted">
                 {props.description}
             </div>
         </div>
@@ -434,7 +437,7 @@ function ShowPopupSection(
         }
         toggle={
             <input checked={props.value} onChange={event => props.toggle(event.target.checked)} type="checkbox"
-                   className="checkbox checkbox-primary"/>
+                   className="fx-switch"/>
         }
         description={
             <div>{browser.i18n.getMessage("config_show_popups_description")}</div>
@@ -454,7 +457,7 @@ function ContextMenuEnabledSection(
         }
         toggle={
             <input checked={props.value} onChange={event => props.toggle(event.target.checked)} type="checkbox"
-                   className="checkbox checkbox-primary"/>
+                   className="fx-switch"/>
         }
         description={
             <div>{browser.i18n.getMessage("config_context_menu_description")}</div>
@@ -478,14 +481,14 @@ function SilentDownloadSection(
             toggle={
                 <input checked={props.silentAddEnabled}
                        onChange={event => props.setSilentAddEnabled(event.target.checked)} type="checkbox"
-                       className="checkbox checkbox-primary"/>
+                       className="fx-switch"/>
             }
             description={
                 <div>{browser.i18n.getMessage("config_silent_add_download_description")}</div>
             }
         />
         <OptionItem
-            className="px-4 pt-4"
+            className="ml-1 pl-4 border-l-2 border-primary/30"
             enabled={props.silentAddEnabled}
             title={
                 <div>{browser.i18n.getMessage("config_silent_start_download")}</div>
@@ -501,7 +504,7 @@ function SilentDownloadSection(
                     }}
                     type="checkbox"
                     className={classNames(
-                        "checkbox",
+                        "fx-switch",
                         !props.silentAddEnabled && "input-disabled"
                     )}
                 />
@@ -569,14 +572,14 @@ function AutoCaptureSection(
         }
         toggle={
             <input checked={props.value} onChange={event => props.toggle(event.target.checked)} type="checkbox"
-                   className="checkbox checkbox-primary"/>
+                   className="fx-switch"/>
         }
         description={
             <div className="flex flex-col">
                 <div>{browser.i18n.getMessage("config_auto_capture_links_description")}</div>
                 <div className="mt-2"/>
                 <AutoGrowingTextarea
-                    className="textarea"
+                    className="textarea fx-field w-full"
                     value={fileTypesString}
                     onChange={(event) => {
                         setFileTypesString(event.target.value.toLowerCase())
@@ -586,7 +589,7 @@ function AutoCaptureSection(
                     canBeResetTypes && (
                         <div
                             onClick={() => props.setFileTypes(props.defaultFileTypes)}
-                            className="link">
+                            className="link link-primary text-xs self-start mt-1">
                             {browser.i18n.getMessage("reset_to_default")}
                         </div>
                     )
@@ -597,7 +600,7 @@ function AutoCaptureSection(
                 <div>Ignored Url patterns</div>
                 <div className="mt-2"/>
                 <AutoGrowingTextarea
-                    className="textarea"
+                    className="textarea fx-field w-full"
                     value={urlsString}
                     onChange={(event) => {
                         setUrlsString(event.target.value)
@@ -607,7 +610,7 @@ function AutoCaptureSection(
                     canBeResetBlacklistedUrls && (
                         <div
                             onClick={() => props.setBlacklistedUrls(props.defaultBlacklistedUrls)}
-                            className="link">
+                            className="link link-primary text-xs self-start mt-1">
                             {browser.i18n.getMessage("reset_to_default")}
                         </div>
                     )
@@ -621,7 +624,7 @@ function AutoCaptureSection(
                         <select
                             value={props.captureFileSizeMinimumKb}
                             onChange={(e) => props.setCaptureFileSizeMinimumKb(Number(e.target.value))}
-                            className="select select-sm flex-1"
+                            className="select select-sm fx-field flex-1"
                         >
                             <option value={0}>Custom / No limit</option>
                             <option value={102400}>100 MB</option>
@@ -637,7 +640,7 @@ function AutoCaptureSection(
                             placeholder="Enter KB"
                             value={props.captureFileSizeMinimumKb}
                             onChange={(e) => props.setCaptureFileSizeMinimumKb(Number(e.target.value || 0))}
-                            className="input input-sm w-40"
+                            className="input input-sm fx-field w-40"
                         />
                         <span className="text-xs text-muted">KB</span>
                     </div>
@@ -737,7 +740,7 @@ function ShortcutCapture(
                     stopCapturing(e.target)
                 }}
                 className={classNames(
-                    "input input-sm flex-1 cursor-pointer select-none",
+                    "input input-sm fx-field flex-1 cursor-pointer select-none",
                     isCapturing && "input-primary ring-2 ring-primary",
                     props.className
                 )}
@@ -754,7 +757,7 @@ function ShortcutCapture(
             canBeReset && (
                 <div
                     onClick={() => props.defaultValue !== undefined && props.onChange(props.defaultValue)}
-                    className="link">
+                    className="link link-primary text-xs self-start mt-1">
                     {browser.i18n.getMessage("reset_to_default")}
                 </div>
             )
@@ -800,8 +803,8 @@ function HttpApiSection(
                             }
                             setValue(n)
                         }}
-                        type="number" className="w-32 input"/>
-                    <button onClick={() => props.onRequestTestPort()} className="btn btn-primary normal-case">
+                        type="number" className="input input-sm fx-field w-28"/>
+                    <button onClick={() => props.onRequestTestPort()} className="btn btn-sm fx-btn">
                         {browser.i18n.getMessage("test")}
                     </button>
                 </>
@@ -813,7 +816,7 @@ function HttpApiSection(
             }
         />
         <OptionItem
-            className="px-4 pt-4"
+            className="ml-1 pl-4 border-l-2 border-primary/30"
             title={
                 <div>{browser.i18n.getMessage("config_api_key")}</div>
             }
@@ -825,7 +828,7 @@ function HttpApiSection(
                     }}
                     type="text"
                     className={classNames(
-                        "input",
+                        "input input-sm fx-field",
                     )}
                 />
             }
@@ -857,7 +860,7 @@ function NativeMessagingSection(
         case NativeMessagingTestResult.PermissionNotGranted:
             reachableContent = <div
                 onClick={() => props.onRequestPermission()}
-                className="btn btn-warning">
+                className="btn btn-sm btn-warning normal-case">
                 {browser.i18n.getMessage("config_native_messaging_grant_permission")}
             </div>
             break;
@@ -890,7 +893,7 @@ function UseDeepLinkSection(
     }
 ) {
     const useFallbackEnabled = !props.useDeeplink
-    return <div>
+    return <div className="divide-y divide-white/5">
         <OptionItem
             enabled={props.canChangeDeeplinkState}
             title={
@@ -899,7 +902,7 @@ function UseDeepLinkSection(
             toggle={
                 <input checked={props.useDeeplink} onChange={e => props.setUseDeeplink(e.target.checked)}
                        type="checkbox"
-                       className="checkbox checkbox-primary"/>
+                       className="fx-switch"/>
             }
             description={
                 <div>
@@ -907,7 +910,6 @@ function UseDeepLinkSection(
                 </div>
             }
         />
-        <Divider/>
         <OptionItem
             enabled={useFallbackEnabled}
             title={
@@ -924,7 +926,7 @@ function UseDeepLinkSection(
                        type="checkbox"
                        className={classNames(
                            !useFallbackEnabled && "input-disabled",
-                           "checkbox"
+                           "fx-switch"
                        )}/>
             }
             description={
@@ -933,7 +935,6 @@ function UseDeepLinkSection(
                 </div>
             }
         />
-        <Divider/>
         <OptionItem
             title={
                 <div>{browser.i18n.getMessage("config_use_deeplink_choice_page")}</div>
@@ -942,7 +943,7 @@ function UseDeepLinkSection(
                 <input checked={props.useDeeplinkChoicePage}
                        onChange={e => props.setUseDeeplinkChoicePage(e.target.checked)}
                        type="checkbox"
-                       className="checkbox checkbox-primary"/>
+                       className="fx-switch"/>
             }
             description={
                 <div>
@@ -965,7 +966,7 @@ function SendCookiesSection(
         }
         toggle={
             <input checked={props.enabled} onChange={e => props.toggle(e.target.checked)} type="checkbox"
-                   className="checkbox checkbox-primary"/>
+                   className="fx-switch"/>
         }
         description={
             <div>

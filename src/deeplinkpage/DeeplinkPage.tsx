@@ -52,9 +52,9 @@ function CloseButton() {
 }
 
 function DownloadChoices(props: { request: AddDownloadRequest }) {
-    return <div className="flex flex-col space-y-4">
+    return <div className="fx-card p-5 flex flex-col space-y-4">
         <p>{browser.i18n.getMessage("deeplink_page_description")}</p>
-        <a className="btn btn-primary" href={createAddDownloadDeeplink(props.request)}>
+        <a className="btn fx-btn h-11" href={createAddDownloadDeeplink(props.request)}>
             {browser.i18n.getMessage("deeplink_page_open_app")}
         </a>
         <CloseButton/>
@@ -63,19 +63,19 @@ function DownloadChoices(props: { request: AddDownloadRequest }) {
 
 function DeeplinkPage() {
     const state = useDeeplinkRequest()
-    return <div data-theme="flix" className="min-h-screen bg-base-200">
-        <div className="max-w-xl mx-auto p-8 flex flex-col space-y-6">
-            <div className="flex flex-row items-center space-x-4">
+    return <div data-theme="flix" className="min-h-screen bg-base-100">
+        <div className="max-w-xl mx-auto p-8 flex flex-col space-y-4">
+            <div className="fx-hero flex items-center gap-4 p-5">
                 <AppIcon className="w-10 h-10"/>
-                <h1 className="text-2xl">{browser.i18n.getMessage("deeplink_page_title")}</h1>
+                <h1 className="text-xl font-bold">{browser.i18n.getMessage("deeplink_page_title")}</h1>
             </div>
             {state?.status === "ready" && <DownloadChoices request={state.request}/>}
-            {state?.status === "missing" && <>
+            {state?.status === "missing" && <div className="fx-card p-5 flex flex-col space-y-4">
                 <p role="alert" className="text-error">
                     {browser.i18n.getMessage("deeplink_page_unavailable")}
                 </p>
                 <CloseButton/>
-            </>}
+            </div>}
         </div>
     </div>
 }

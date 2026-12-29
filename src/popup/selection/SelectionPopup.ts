@@ -46,43 +46,38 @@ function createUi(position: PositionInPage, onAction: () => void, onCancel: () =
     const styleEl = document.createElement("style");
     styleEl.textContent = `
     .abdm {
-        font-size: 12px;
-        color: #aaaaaa;
+        font: 600 13px "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: #ffffff;
         background: linear-gradient(to bottom right, #1B1F2A, #0B0D12);
         display: flex;
         align-items: stretch;
         flex-direction: row;
         cursor: pointer;
-        border-radius: 999px;
+        border-radius: 16px;
         border: rgba(255,160,64,45%) solid 1px;
         overflow: hidden;
         user-select: none;
-        box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 2px, rgba(0, 0, 0, 0.07) 0px 2px 4px, rgba(0, 0, 0, 0.07) 0px 4px 8px, rgba(0, 0, 0, 0.07) 0px 8px 16px, rgba(0, 0, 0, 0.07) 0px 16px 32px, rgba(0, 0, 0, 0.07) 0px 32px 64px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
     }
     .abdm * {
         transition: background-color ease 300ms;
     }
     .abdm .download-btn .appIcon {
-        width: 12px;
-        height: 12px;
-    }
-    .abdm .download-btn > * {
-        padding-left: 4px;
-        padding-right: 4px;
+        width: 18px;
+        height: 18px;
     }
     .abdm .download-btn {
         display: flex;
         flex-shrink: 0;
         align-items: center;
-        padding-left: 4px;
-        padding-right: 8px;
-        padding-top: 4px;
-        padding-bottom: 4px;
+        gap: 6px;
+        padding: 6px 8px 6px 10px;
     }
     .abdm .download-btn:hover {
-        background: rgba(255, 122, 0, 25%);
+        background: rgba(255, 122, 0, 18%);
     }
     .abdm .close-btn {
+        color: #A9AFBF;
         background: rgba(255, 255, 255, 5%);
         padding-top: 4px;
         padding-bottom: 4px;
@@ -93,7 +88,7 @@ function createUi(position: PositionInPage, onAction: () => void, onCancel: () =
         height: auto;
     }
     .abdm .close-btn:hover {
-        background: rgba(255, 122, 0, 25%);
+        background: rgba(255, 122, 0, 18%);
     }
     `;
     shadowRoot.appendChild(styleEl);
