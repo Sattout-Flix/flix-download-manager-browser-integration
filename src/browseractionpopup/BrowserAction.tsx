@@ -16,6 +16,7 @@ import {isMobile} from "~/utils/platform/Platform";
 import {Disposable} from "~/utils/disposable";
 import {convertRxSubscriptionToDisposable} from "~/utils/DisposableUtils";
 import * as Permissions from "~/utils/Permissions";
+import Constants from "~/utils/Constants";
 
 class BrowserActionViewModel extends BaseViewModel {
     private readonly keys: string[]
@@ -100,6 +101,17 @@ function MoreSettings() {
 
 }
 
+function Website() {
+    return <OptionItem
+        onClick={() => {
+            browser.tabs.create({url: Constants.website})
+            window.close()
+        }}
+        left={browser.i18n.getMessage("project_website")}
+        right={<NextIcon className="w-6 h-6"/>}
+    />
+}
+
 function Header(
     props: {
         canReachable: boolean | null
@@ -146,6 +158,7 @@ const BrowserActionUi: React.FC<{
             <EnableSection enabled={vm.popupEnabled} toggle={(v) => vm.setPopupEnabled(v)}/>
             <SilentAddDownload enabled={vm.silentAddDownload} toggle={(v) => vm.setSilentAddDownload(v)}/>
             <MoreSettings/>
+            <Website/>
         </div>
     </div>
 })

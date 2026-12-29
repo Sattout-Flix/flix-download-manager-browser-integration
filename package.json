@@ -1,11 +1,11 @@
 {
   "name": "flix-download-manager-browser-integration",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "displayName": "Flix Download Manager",
   "author": "AmirHossein Abdolmotallebi",
   "description": "Download files and videos with the Flix Download Manager app",
   "repository": "https://github.com/Sattout-Flix/flix-download-manager-browser-integration",
-  "homepage": "https://github.com/Sattout-Flix/flix-download-manager",
+  "homepage": "https://sattout-flix.github.io/flix-download-manager/",
   "private": true,
   "license": "Apache-2.0",
   "scripts": {
