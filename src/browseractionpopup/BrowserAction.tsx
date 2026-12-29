@@ -154,7 +154,7 @@ const BrowserActionUi: React.FC<{
     vm: BrowserActionViewModel
 }> = observer((props) => {
     const vm = useViewModel(() => props.vm)
-    return <div data-theme="flix" className="w-[340px] max-w-[100vw] bg-base-100 p-3 space-y-3 text-sm">
+    return <div data-theme="flix" className="w-[340px] bg-base-100 p-3 space-y-3 text-sm">
         <Header canReachable={vm.canReachable}/>
         <div className="fx-card overflow-hidden divide-y divide-white/5">
             <PermissionsRequests/>
