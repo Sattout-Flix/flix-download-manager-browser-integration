@@ -3,6 +3,7 @@
 import { ProtocolWithReturn } from "webext-bridge";
 import {DownloadRequestHeaders, DownloadRequestItem} from "~/interfaces/DownloadRequestItem";
 import {DownloadableMedia} from "~/media/MediaOnTab";
+import {ActiveDownload} from "~/interfaces/ActiveDownload";
 import type {Runtime} from "webextension-polyfill";
 
 declare module "webext-bridge" {
@@ -25,6 +26,7 @@ declare module "webext-bridge" {
         test_http_port: ProtocolWithReturn<number, boolean>;
         test_native_messaging: ProtocolWithReturn<undefined, boolean>;
         is_app_reachable: ProtocolWithReturn<undefined, boolean>;
+        list_downloads: ProtocolWithReturn<undefined, ActiveDownload[] | null>;
         get_headers:ProtocolWithReturn<string[],(DownloadRequestHeaders | null)[]>;
         set_holding_key: string;
         get_platform: ProtocolWithReturn<undefined, Runtime.PlatformInfo>,

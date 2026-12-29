@@ -1,0 +1,244 @@
+{
+  "selection_popup_download_selected": {
+    "message": "تنزيل المحدد"
+  },
+  "popup_alert_no_link_detected": {
+    "message": "لم يُعثر على روابط"
+  },
+  "popup_alert_nothing_selected": {
+    "message": "حدّد نصًا أولًا"
+  },
+  "context_menu_download_with_abdm": {
+    "message": "تنزيل باستخدام Flix"
+  },
+  "context_menu_download_selected_links_with_abdm": {
+    "message": "تنزيل الروابط المحددة باستخدام Flix"
+  },
+  "browser_action_popup_title": {
+    "message": "إعدادات Flix السريعة"
+  },
+  "option_ui_title": {
+    "message": "إضافة Flix Download Manager"
+  },
+  "connection_connected": {
+    "message": "متصل"
+  },
+  "connection_not_connected": {
+    "message": "غير متصل"
+  },
+  "connection_checking": {
+    "message": "جارٍ الفحص"
+  },
+  "config_auto_capture_links": {
+    "message": "التقاط الروابط تلقائيًا"
+  },
+  "config_auto_capture_links_description": {
+    "message": "عند الضغط على رابط تنزيل في المتصفح يلتقطه البرنامج تلقائيًا"
+  },
+  "reset_to_default": {
+    "message": "استعادة الافتراضي"
+  },
+  "config_auto_capture_links_file_extensions_description": {
+    "message": "اكتب امتدادات الملفات التي تريد التقاطها، وافصل بينها بمسافة أو فاصلة أو سطر جديد. الرمز * يعني أي حروف، وإذا كُتب وحده التقط كل الملفات."
+  },
+  "config_blacklisted_urls_description": {
+    "message": "اكتب الروابط التي لا تريد التقاطها، رابطًا في كل سطر، ويمكن استخدام الرمز *"
+  },
+  "config_silent_add_download": {
+    "message": "إضافة التنزيلات بصمت"
+  },
+  "config_silent_add_download_description": {
+    "message": "إضافة التنزيلات الملتقطة إلى القائمة دون إظهار نافذة «إضافة تنزيل»"
+  },
+  "config_silent_start_download": {
+    "message": "بدء التنزيل بصمت"
+  },
+  "config_silent_start_download_description": {
+    "message": "بدء التنزيلات الملتقطة دون إظهار نافذة «إضافة تنزيل»"
+  },
+  "config_show_popups": {
+    "message": "إظهار النوافذ المنبثقة"
+  },
+  "config_show_popups_description": {
+    "message": "إظهار نافذة صغيرة عند تحديد نص فيه روابط"
+  },
+  "config_context_menu": {
+    "message": "الإضافة إلى قائمة الزر الأيمن"
+  },
+  "config_context_menu_description": {
+    "message": "إضافة «تنزيل باستخدام Flix» إلى قائمة الزر الأيمن"
+  },
+  "config_native_messaging_host": {
+    "message": "الاتصال المباشر بالبرنامج"
+  },
+  "config_native_messaging_host_description": {
+    "message": "عند التقاط تنزيل جديد يُشغَّل البرنامج تلقائيًا إن لم يكن يعمل"
+  },
+  "config_native_messaging_host_reachable": {
+    "message": "البرنامج متاح"
+  },
+  "config_native_messaging_host_not_reachable": {
+    "message": "البرنامج غير متاح"
+  },
+  "config_native_messaging_grant_permission": {
+    "message": "منح الإذن"
+  },
+  "config_port": {
+    "message": "المنفذ"
+  },
+  "config_port_description": {
+    "message": "يجب أن يطابق هذا المنفذ المنفذ المضبوط في البرنامج، وإلا فلن تعمل الإضافة كما ينبغي"
+  },
+  "config_api_key": {
+    "message": "مفتاح الواجهة (API)"
+  },
+  "config_api_key_description": {
+    "message": "إذا فعّلت المصادقة بالمفتاح في إعدادات البرنامج فالصق المفتاح هنا"
+  },
+  "config_port_connection_success": {
+    "message": "نجح الاتصال\nالمنفذ ($port$) متصل",
+    "placeholders": {
+      "port": {
+        "content": "$1",
+        "example": "15151"
+      }
+    }
+  },
+  "config_port_connection_fail": {
+    "message": "فشل الاتصال\nالمنفذ ($port$) غير متصل",
+    "placeholders": {
+      "port": {
+        "content": "$1",
+        "example": "15151"
+      }
+    }
+  },
+  "config_use_deeplink": {
+    "message": "استخدام الروابط العميقة لإرسال التنزيلات"
+  },
+  "config_use_deeplink_description": {
+    "message": "إرسال التنزيلات إلى البرنامج بالروابط العميقة بدلًا من HTTP أو الاتصال المباشر. فعّله إذا لم يتوفر أي منهما، كما في أندرويد."
+  },
+  "config_use_deeplink_as_fallback": {
+    "message": "الروابط العميقة كخيار احتياطي"
+  },
+  "config_use_deeplink_as_fallback_description": {
+    "message": "فعّله إذا لم يتوفر الاتصال المباشر، فيُشغَّل البرنامج برابط عميق عند الحاجة ثم تُرسل التنزيلات عبر HTTP"
+  },
+  "config_use_deeplink_choice_page": {
+    "message": "السؤال قبل فتح البرنامج برابط عميق"
+  },
+  "config_use_deeplink_choice_page_description": {
+    "message": "إظهار صفحة فيها زر لفتح Flix Download Manager بدلًا من فتح الرابط مباشرة. بعض المتصفحات المبنية على Chromium تحظر الروابط التي لا تبدأ بضغطة، لذلك يكون هذا الخيار مفعّلًا فيها."
+  },
+  "deeplink_page_title": {
+    "message": "فتح Flix Download Manager"
+  },
+  "deeplink_page_open_app": {
+    "message": "تنزيل باستخدام Flix Download Manager"
+  },
+  "deeplink_page_description": {
+    "message": "اضغط الزر لإرسال هذا التنزيل إلى Flix Download Manager. قد يطلب المتصفح إذنك لفتحه."
+  },
+  "deeplink_page_close": {
+    "message": "إغلاق"
+  },
+  "deeplink_page_unavailable": {
+    "message": "لم يعد طلب التنزيل هذا متاحًا. ابدأ التنزيل من جديد."
+  },
+  "config_send_cookies": {
+    "message": "إرسال ملفات تعريف الارتباط (الكوكيز)"
+  },
+  "config_send_cookies_descrption": {
+    "message": "تنبيه: لا تفعّل هذا الخيار في بيئة لا تثق بها"
+  },
+  "browser_action_more_settings": {
+    "message": "المزيد من الإعدادات"
+  },
+  "config_ignore_this_website": {
+    "message": "تجاهل هذا الموقع"
+  },
+  "config_ignore_this_website_unavailable": {
+    "message": "غير متاح في هذه الصفحة"
+  },
+  "connection_error_api_error": {
+    "message": "تعذّر التفاهم مع البرنامج، حدّث البرنامج والإضافة إلى أحدث إصدار"
+  },
+  "connection_error_network_error": {
+    "message": "تعذّر الاتصال بالبرنامج. تأكد من أنه مثبّت ويعمل، ومن تفعيل «التكامل مع المتصفح» في إعداداته"
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "test": {
+    "message": "اختبار"
+  },
+  "note_about_app_must_be_installed_first": {
+    "message": "لتعمل الإضافة يجب أن يكون Flix Download Manager مثبّتًا. إن لم يكن:"
+  },
+  "download_abdm_app": {
+    "message": "نزّل البرنامج"
+  },
+  "project_website": {
+    "message": "موقع البرنامج"
+  },
+  "support_by_rating": {
+    "message": "إن أعجبك هذا العمل فادعمه بتقييمك وتعليقك، وشاركه مع أصدقائك"
+  },
+  "project_source_code": {
+    "message": "الشيفرة المصدرية"
+  },
+  "abdm_notification_title": {
+    "message": "Flix Download Manager"
+  },
+  "abdm_notification_download_captured_silently": {
+    "message": "التُقط التنزيل بصمت"
+  },
+  "config_capture_file_size_limit_kb": {
+    "message": "أصغر حجم يُلتقط (KB)"
+  },
+  "config_capture_file_size_limit_kb_description": {
+    "message": "تُلتقط الملفات التي يساوي حجمها هذه القيمة بالكيلوبايت أو يزيد. القيمة 0 تلتقط كل الأحجام."
+  },
+  "config_bypass_shortcut": {
+    "message": "اختصار التجاوز"
+  },
+  "config_press_a_key": {
+    "message": "اضغط مفتاحًا أو مجموعة مفاتيح…"
+  },
+  "config_bypass_shortcut_control_mac_warning": {
+    "message": "في macOS الضغط مع Control هو النقر الثانوي، فلا يصل إلى الصفحة. اختر مفتاحًا آخر."
+  },
+  "config_bypass_shortcut_description": {
+    "message": "عند تفعيل الالتقاط التلقائي، اضغط مطولًا على مفتاح الاختصار ثم انقر رابط التنزيل لينزّله المتصفح نفسه"
+  },
+  "video_download": {
+    "message": "تنزيل"
+  },
+  "video_close": {
+    "message": "إخفاء زر التنزيل لهذا الفيديو"
+  },
+  "video_loading": {
+    "message": "جارٍ التحميل…"
+  },
+  "config_ignored_url_patterns": {
+    "message": "الروابط المتجاهَلة"
+  },
+  "config_size_no_limit": {
+    "message": "مخصص / بلا حد"
+  },
+  "config_size_custom_value": {
+    "message": "قيمة مخصصة:"
+  },
+  "downloads_waiting": {
+    "message": "ينتظر دوره في القائمة"
+  },
+  "downloads_more": {
+    "message": "و $count$ غيرها",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

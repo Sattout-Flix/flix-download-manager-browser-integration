@@ -150,6 +150,15 @@ export async function isAppReachable() {
     }
 }
 
+/** null when the app is closed or too old to tell */
+export async function listDownloads() {
+    try {
+        return await getHttpApi().listDownloads()
+    } catch (e) {
+        return null
+    }
+}
+
 export async function httpPing(port: number | null = null) {
     let api: HttpApi
     if (port !== null) {

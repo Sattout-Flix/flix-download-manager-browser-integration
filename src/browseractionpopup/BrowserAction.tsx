@@ -17,6 +17,8 @@ import {Disposable} from "~/utils/disposable";
 import {convertRxSubscriptionToDisposable} from "~/utils/DisposableUtils";
 import * as Permissions from "~/utils/Permissions";
 import Constants from "~/utils/Constants";
+import {ActiveDownloads} from "~/browseractionpopup/ActiveDownloads";
+import {applyDirection} from "~/utils/Direction";
 
 function getHttpHostname(url: string | undefined): string | null {
     if (!url) {
@@ -170,7 +172,7 @@ function Website() {
             window.close()
         }}
         left={browser.i18n.getMessage("project_website")}
-        right={<NextIcon className="w-5 h-5 text-secondary"/>}
+        right={<NextIcon className="w-5 h-5 text-secondary rtl:-scale-x-100"/>}
     />
 }
 
@@ -206,7 +208,7 @@ function Header(
         <div className="text-xs font-bold text-secondary">{browser.i18n.getMessage("browser_action_popup_title")}</div>
         <div className="mt-1 flex items-center gap-2.5">
             <AppIcon className="w-9 h-9"/>
-            <span className="fx-wordmark text-[32px]">FDM</span>
+            <span dir="ltr" className="fx-wordmark text-[32px]">FDM</span>
         </div>
         {!isMobile() && <div className="mt-3">{status}</div>}
     </div>
@@ -218,6 +220,7 @@ const BrowserActionUi: React.FC<{
     const vm = useViewModel(() => props.vm)
     return <div data-theme="flix" className="w-[340px] bg-base-100 p-3 space-y-3 text-sm">
         <Header canReachable={vm.canReachable}/>
+        {!isMobile() && <ActiveDownloads/>}
         <div className="fx-card overflow-hidden divide-y divide-white/5">
             <PermissionsRequests/>
             <AutoCaptureSection enabled={vm.autoCaptureLinks} toggle={(v) => vm.setAutoCaptureLinks(v)}/>
@@ -309,7 +312,7 @@ function IgnoreWebsiteSection(
         left={
             <div className="flex flex-col min-w-0">
                 <div>{browser.i18n.getMessage("config_ignore_this_website")}</div>
-                <div className="truncate text-xs font-normal text-muted">
+                <div dir="auto" className="truncate text-xs font-normal text-muted">
                     {props.host ?? browser.i18n.getMessage("config_ignore_this_website_unavailable")}
                 </div>
             </div>
@@ -388,7 +391,7 @@ function PermissionButton(
             </div>
         }
         right={
-            <NextIcon className="w-5 h-5"/>
+            <NextIcon className="w-5 h-5 rtl:-scale-x-100"/>
         }
     />
 }
@@ -417,6 +420,7 @@ function AutoCaptureSection(
 export default defineExtensionEntry()
     .withType(BrowserActionEntryType)
     .withInit(async (context) => {
+        applyDirection()
         const vm = new BrowserActionViewModel(context.getLatestConfig())
         const container = document.getElementById("app")!
         createRoot(container).render(

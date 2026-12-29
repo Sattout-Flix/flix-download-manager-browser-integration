@@ -220,5 +220,25 @@
   },
   "video_loading": {
     "message": "Loading…"
+  },
+  "config_ignored_url_patterns": {
+    "message": "Ignored URL patterns"
+  },
+  "config_size_no_limit": {
+    "message": "Custom / No limit"
+  },
+  "config_size_custom_value": {
+    "message": "Custom value:"
+  },
+  "downloads_waiting": {
+    "message": "Waiting in the queue"
+  },
+  "downloads_more": {
+    "message": "And $count$ more",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

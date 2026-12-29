@@ -6,6 +6,7 @@ import {getLatestConfig} from "~/configs/Config";
 import {isNullOrBlank} from "~/utils/StringUtils";
 import {head} from "lodash";
 import Constants from "~/utils/Constants";
+import type {ActiveDownload} from "~/interfaces/ActiveDownload";
 import {AddDownloadRequestWithExtraInfo} from "~/interfaces/AddDownloadRequestWithExtraInfo";
 
 export function createHttpApiClient(
@@ -24,21 +25,22 @@ export class HttpApi implements IAppApi {
     private async request(
         path: string,
         payload: any,
+        method: "GET" | "POST" = "POST",
+        timeout: number = 500,
     ) {
         const apiKey = getLatestConfig().apiKey
         const headers: HeadersInit = {}
         if (!isNullOrBlank(apiKey)) {
             headers[Constants.authHeaderName] = apiKey
         }
-        const timeout = 500
         const controller = new AbortController()
         const id = setTimeout(() => controller.abort(), timeout)
         let response: Response
         try {
             response = await fetch(this.apiUrl + path, {
-                method: "POST",
+                method: method,
                 headers: headers,
-                body: JSON.stringify(payload),
+                body: method === "GET" ? undefined : JSON.stringify(payload),
                 signal: controller.signal,
             })
         } catch (e) {
@@ -59,6 +61,12 @@ export class HttpApi implements IAppApi {
     async addDownload(request: AddDownloadRequestWithExtraInfo) {
         await this.request("add", request.downloadRequest)
         return true
+    }
+
+    async listDownloads(): Promise<ActiveDownload[]> {
+        // the app takes a moment to refresh the list
+        const response = await this.request("downloads", null, "GET", 2000)
+        return await response.json()
     }
 
     async ping(): Promise<boolean> {

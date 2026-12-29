@@ -1,5 +1,6 @@
 import { PositionInPage } from "~/utils/MouseUtil";
 import browser from "webextension-polyfill";
+import {textDirection} from "~/utils/Direction";
 
 const AB_DM_POPUP_CLASSNAME = "ab_dm_popup_class";
 let showingPopup = false;
@@ -95,7 +96,7 @@ function createUi(position: PositionInPage, onAction: () => void, onCancel: () =
 
     // Create HTML content without inline style
     const popupString = `
-<div dir="ltr" class="abdm">
+<div dir="${textDirection()}" class="abdm">
     <div class="download-btn">
         <div class="appIcon">
             <img width="100%" height="100%" alt="" src="${browser.runtime.getURL("icons/icon-48.png")}">

@@ -9,6 +9,7 @@ import type {AddDownloadRequest} from "~/interfaces/AddDownloadRequest";
 import {takeDeeplinkRequest} from "~/backend/DeeplinkRequestStore";
 import {createAddDownloadDeeplink} from "~/backend/DeeplinkUrl";
 import {z} from "~/utils/Zod";
+import {applyDirection} from "~/utils/Direction";
 
 type LoadResult = { status: "missing" } | { status: "ready", request: AddDownloadRequest }
 
@@ -83,6 +84,7 @@ function DeeplinkPage() {
 export default defineExtensionEntry()
     .withType(DeeplinkPageEntryType)
     .withInit(async () => {
+        applyDirection()
         document.title = browser.i18n.getMessage("deeplink_page_title")
         const container = document.getElementById("app")!
         createRoot(container).render(<DeeplinkPage/>)

@@ -27,6 +27,9 @@ function receiveMessageFromContentScripts() {
     onMessage(DefinedCommands.IS_APP_REACHABLE, async (msg) => {
         return await backend.isAppReachable()
     })
+    onMessage(DefinedCommands.LIST_DOWNLOADS, async () => {
+        return await backend.listDownloads()
+    })
     onMessage(DefinedCommands.SHOW_LOG, (msg) => {
         console.log(...msg.data)
     })

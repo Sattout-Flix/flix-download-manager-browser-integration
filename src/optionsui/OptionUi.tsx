@@ -12,6 +12,7 @@ import {sendMessage} from "webext-bridge/options"
 import {arrayEquals} from "~/utils/ArrayUtils";
 import browser from "webextension-polyfill";
 import Constants from "~/utils/Constants";
+import {applyDirection} from "~/utils/Direction";
 import classNames from "classnames";
 import {isBlank} from "~/utils/StringUtils";
 import AutoGrowingTextarea from "~/optionsui/AutoGrowingTextarea";
@@ -275,7 +276,7 @@ function Header() {
     return <div className="fx-hero flex items-center gap-4 px-6 py-5">
         <AppIcon className="w-14 h-14"/>
         <div className="flex flex-col gap-1">
-            <span className="fx-wordmark text-4xl">FDM</span>
+            <span dir="ltr" className="fx-wordmark text-4xl self-start">FDM</span>
             <span className="text-[#D6CFE2]">{browser.i18n.getMessage("option_ui_title")}</span>
         </div>
     </div>
@@ -286,7 +287,7 @@ function Footer() {
         <span>
             {browser.i18n.getMessage("note_about_app_must_be_installed_first")}
             {" "}<a target="_blank"
-                    className="btn btn-sm fx-btn ml-1"
+                    className="btn btn-sm fx-btn ms-1"
                     href={Constants.downloadAppUrl}>
             {<span>{browser.i18n.getMessage("download_abdm_app")
             }</span>}
@@ -488,7 +489,7 @@ function SilentDownloadSection(
             }
         />
         <OptionItem
-            className="ml-1 pl-4 border-l-2 border-primary/30"
+            className="ms-1 ps-4 border-s-2 border-primary/30"
             enabled={props.silentAddEnabled}
             title={
                 <div>{browser.i18n.getMessage("config_silent_start_download")}</div>
@@ -587,6 +588,7 @@ function AutoCaptureSection(
                 <div>{browser.i18n.getMessage("config_auto_capture_links_description")}</div>
                 <div className="mt-2"/>
                 <AutoGrowingTextarea
+                    dir="ltr"
                     className="textarea fx-field w-full"
                     value={fileTypesString}
                     onChange={(event) => {
@@ -605,9 +607,10 @@ function AutoCaptureSection(
                 <div className="mt-2"/>
                 <div>{browser.i18n.getMessage("config_auto_capture_links_file_extensions_description")}</div>
                 <div className="mt-3"/>
-                <div>Ignored Url patterns</div>
+                <div>{browser.i18n.getMessage("config_ignored_url_patterns")}</div>
                 <div className="mt-2"/>
                 <AutoGrowingTextarea
+                    dir="ltr"
                     className="textarea fx-field w-full"
                     value={urlsString}
                     onChange={(event) => {
@@ -634,18 +637,18 @@ function AutoCaptureSection(
                             onChange={(e) => props.setCaptureFileSizeMinimumKb(Number(e.target.value))}
                             className="select select-sm fx-field flex-1"
                         >
-                            <option value={0}>Custom / No limit</option>
+                            <option value={0}>{browser.i18n.getMessage("config_size_no_limit")}</option>
                             <option value={102400}>100 MB</option>
                             <option value={512000}>500 MB</option>
                             <option value={1048576}>1 GB</option>
                         </select>
                     </div>
                     <div className="flex items-center space-x-2">
-                        <label className="text-sm">Custom value:</label>
+                        <label className="text-sm">{browser.i18n.getMessage("config_size_custom_value")}</label>
                         <input
                             type="number"
                             min={0}
-                            placeholder="Enter KB"
+                            placeholder="KB"
                             value={props.captureFileSizeMinimumKb}
                             onChange={(e) => props.setCaptureFileSizeMinimumKb(Number(e.target.value || 0))}
                             className="input input-sm fx-field w-40"
@@ -824,7 +827,7 @@ function HttpApiSection(
             }
         />
         <OptionItem
-            className="ml-1 pl-4 border-l-2 border-primary/30"
+            className="ms-1 ps-4 border-s-2 border-primary/30"
             title={
                 <div>{browser.i18n.getMessage("config_api_key")}</div>
             }
@@ -987,6 +990,7 @@ function SendCookiesSection(
 export default defineExtensionEntry()
     .withType(OptionUiEntryType)
     .withInit(async (ctx) => {
+        applyDirection()
         const vm = new ToolsViewModel(ctx.getLatestConfig())
         document.title = browser.i18n.getMessage("option_ui_title")
         const container = document.getElementById("app")!

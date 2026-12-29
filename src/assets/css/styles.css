@@ -38,6 +38,9 @@
 }
 .fx-switch:checked { background-image: linear-gradient(90deg, #FFA040, #FF7A00); }
 .fx-switch:checked::after { transform: translateX(18px); }
+[dir="rtl"] .fx-switch::after { left: auto; right: 3px; }
+[dir="rtl"] .fx-switch:checked::after { transform: translateX(-18px); }
+.fx-progress { background-image: linear-gradient(90deg, #FFA040, #FF7A00); }
 .fx-switch:focus-visible { @apply outline outline-2 outline-offset-2 outline-secondary; }
 .btn.fx-btn {
   @apply border-0 text-white font-bold normal-case;
