@@ -20,6 +20,7 @@ import {getFileExtension, getFileFromHeaders, getFileFromUrl} from "~/utils/URLU
 import _ from "lodash";
 import * as BackgroundSharedState from "~/background/BackgroundSharedState";
 import {DownloadRequestExtraInfo} from "~/interfaces/DownloadRequestExtraInfo";
+import {matchesFileTypePattern} from "~/utils/FileTypeMatcher";
 
 type TabInfo = {
     title?: string,
@@ -105,11 +106,7 @@ export abstract class DownloadLinkInterceptor {
     }
 
     protected isInRegisteredFileFormats(fileExtension: string) {
-        const extension = fileExtension.toLowerCase()
-        if (!Configs.getLatestConfig().registeredFileTypes.includes(extension)) {
-            return false
-        }
-        return true
+        return matchesFileTypePattern(fileExtension, Configs.getLatestConfig().registeredFileTypes)
     }
 
     private doWeAcceptThisFileSize(contentLength: number | null): boolean {
@@ -454,6 +451,12 @@ export abstract class DownloadLinkInterceptor {
             }
             if (_.isEmpty(requestHeaders)) {
                 requestHeaders = await getHeadersForUrl(downloadUrl) || {}
+            } else if (!Object.keys(requestHeaders).some(name => name.toLowerCase() === "cookie")) {
+                // some browsers show only a few of the headers of their own downloads, without the cookie
+                const cookie = (await getHeadersForUrl(downloadUrl))?.["Cookie"]
+                if (cookie) {
+                    requestHeaders["Cookie"] = cookie
+                }
             }
             if (interceptedRequest?.finalResponse) {
                 const response = interceptedRequest.finalResponse
@@ -682,11 +685,25 @@ async function findTabOfWorker(details: WebRequest.OnResponseStartedDetailsType)
     }
 }
 
+/**
+ * A Headers object only takes latin-1, and throws on a file name in any other alphabet, which lost the download.
+ * The other characters are percent encoded, the file name is decoded again when it is read.
+ */
+function toHeaderText(value: string): string {
+    return value.replace(/[\u0100-\uffff]+/g, part => {
+        try {
+            return encodeURIComponent(part)
+        } catch (e) {
+            return "_"
+        }
+    })
+}
+
 function getHeaders(responseHeaders?: browser.WebRequest.HttpHeaders): Headers {
     const headers = new Headers()
     responseHeaders?.forEach((header) => {
         if (header.value) {
-            headers.set(header.name, header.value)
+            headers.set(header.name, toHeaderText(header.value))
         }
     })
     return headers

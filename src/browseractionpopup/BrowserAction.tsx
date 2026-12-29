@@ -18,6 +18,35 @@ import {convertRxSubscriptionToDisposable} from "~/utils/DisposableUtils";
 import * as Permissions from "~/utils/Permissions";
 import Constants from "~/utils/Constants";
 
+function getHttpHostname(url: string | undefined): string | null {
+    if (!url) {
+        return null
+    }
+    try {
+        const parsed = new URL(url)
+        if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+            return null
+        }
+        return parsed.hostname || null
+    } catch (e) {
+        return null
+    }
+}
+
+function getHostnameFromPattern(pattern: string): string | null {
+    const trimmed = pattern.trim()
+    if (!trimmed || trimmed.includes("*")) {
+        return null
+    }
+    try {
+        const hasProtocol = /^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//.test(trimmed)
+        const parsed = new URL(hasProtocol ? trimmed : `http://${trimmed}`)
+        return parsed.hostname.toLowerCase() || null
+    } catch (e) {
+        return null
+    }
+}
+
 class BrowserActionViewModel extends BaseViewModel {
     private readonly keys: string[]
 
@@ -39,8 +68,13 @@ class BrowserActionViewModel extends BaseViewModel {
             this.autoCaptureLinks = config.autoCaptureLinks
             this.popupEnabled = config.popupEnabled
             this.silentAddDownload = config.silentAddDownload
+            this.blacklistedUrls = config.blacklistedUrls
         })
         this.disposable.add(convertRxSubscriptionToDisposable(configChangeSubscription))
+        run(async () => {
+            const activeTabs = await browser.tabs.query({active: true, currentWindow: true})
+            this.setCurrentHost(getHttpHostname(activeTabs[0]?.url))
+        })
         run(async () => {
             const isAppReachable = await sendMessage(
                 DefinedCommands.IS_APP_REACHABLE,
@@ -61,6 +95,34 @@ class BrowserActionViewModel extends BaseViewModel {
     autoCaptureLinks!: boolean
     @observable
     silentAddDownload!: boolean
+
+    @observable
+    blacklistedUrls!: string[]
+
+    @observable
+    currentHost: string | null = null
+
+    @action
+    setCurrentHost(value: string | null) {
+        this.currentHost = value
+    }
+
+    get isCurrentSiteIgnored(): boolean {
+        const host = this.currentHost
+        if (host === null) {
+            return false
+        }
+        return this.blacklistedUrls.some(url => getHostnameFromPattern(url) === host)
+    }
+
+    setIgnoreCurrentSite(ignore: boolean) {
+        const host = this.currentHost
+        if (!host) {
+            return
+        }
+        const others = this.blacklistedUrls.filter(url => getHostnameFromPattern(url) !== host)
+        Configs.setConfigItem("blacklistedUrls", ignore ? [...others, host] : others)
+    }
 
     @observable
     canReachable: boolean | null = null
@@ -161,6 +223,11 @@ const BrowserActionUi: React.FC<{
             <AutoCaptureSection enabled={vm.autoCaptureLinks} toggle={(v) => vm.setAutoCaptureLinks(v)}/>
             <EnableSection enabled={vm.popupEnabled} toggle={(v) => vm.setPopupEnabled(v)}/>
             <SilentAddDownload enabled={vm.silentAddDownload} toggle={(v) => vm.setSilentAddDownload(v)}/>
+            <IgnoreWebsiteSection
+                host={vm.currentHost}
+                ignored={vm.isCurrentSiteIgnored}
+                toggle={(v) => vm.setIgnoreCurrentSite(v)}
+            />
         </div>
         <div className="fx-card overflow-hidden divide-y divide-white/5">
             <MoreSettings/>
@@ -226,6 +293,38 @@ function SilentAddDownload(
                 checked={props.enabled}
                 type="checkbox"
                 className="fx-switch"/>
+        }
+    />
+}
+
+function IgnoreWebsiteSection(
+    props: {
+        host: string | null,
+        ignored: boolean,
+        toggle: (v: boolean) => void,
+    }
+) {
+    const available = props.host !== null
+    return <OptionItem
+        left={
+            <div className="flex flex-col min-w-0">
+                <div>{browser.i18n.getMessage("config_ignore_this_website")}</div>
+                <div className="truncate text-xs font-normal text-muted">
+                    {props.host ?? browser.i18n.getMessage("config_ignore_this_website_unavailable")}
+                </div>
+            </div>
+        }
+        onClick={() => {
+            if (available) {
+                props.toggle(!props.ignored)
+            }
+        }}
+        right={
+            <input
+                checked={props.ignored}
+                disabled={!available}
+                type="checkbox"
+                className="fx-switch disabled:opacity-40"/>
         }
     />
 }

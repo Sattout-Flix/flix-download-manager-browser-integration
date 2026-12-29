@@ -543,7 +543,7 @@ function AutoCaptureSection(
     useEffect(() => {
         props.setFileTypes(
             fileTypesString
-                .split(" ")
+                .split(/[\s,]+/)
                 .filter(l => !isBlank(l))
         )
     }, [fileTypesString]);
@@ -551,7 +551,7 @@ function AutoCaptureSection(
         setFileTypesString(props.fileTypes.join(" "))
     }, [canBeResetTypes]);
 
-    const [urlsString, setUrlsString] = useState<string>("")
+    const [urlsString, setUrlsString] = useState<string>(() => props.blacklistedUrls.join("\n"))
     const canBeResetBlacklistedUrls = useMemo(() => {
         return !arrayEquals(props.defaultBlacklistedUrls, props.blacklistedUrls)
     }, [props.blacklistedUrls])
@@ -563,8 +563,16 @@ function AutoCaptureSection(
         )
     }, [urlsString]);
     useEffect(() => {
-        setUrlsString(props.blacklistedUrls.join("\n"))
-    }, [canBeResetBlacklistedUrls]);
+        setUrlsString(current => {
+            const currentUrls = current
+                .split("\n")
+                .filter(l => !isBlank(l))
+            if (arrayEquals(currentUrls, props.blacklistedUrls)) {
+                return current
+            }
+            return props.blacklistedUrls.join("\n")
+        })
+    }, [props.blacklistedUrls]);
 
     return <OptionItem
         title={

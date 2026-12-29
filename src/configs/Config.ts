@@ -82,11 +82,12 @@ const ConfigType = z.object({
     }),
     registeredFileTypes: z.array(z.string()).catch(
         [
-            "zip", "rar", "7z", "iso", "tar", "gz",
-            "exe", "msi", "deb", "jar", "apk", "bin",
+            "zip", "zipx", "rar", "7z", "iso", "img", "tar", "gz", "bz2", "xz", "zst",
+            "exe", "msi", "msix", "msp", "msu", "deb", "rpm", "pkg", "dmg", "appimage",
+            "jar", "apk", "xapk", "aab", "bin", "chd",
             "mp3", "aac",
-            "pdf",
-            "mp4", "3gp", "avi", "mkv", "wav", "mpeg",
+            "pdf", "cbz", "cbr",
+            "mp4", "3gp", "avi", "mkv", "wav", "mpeg", "mpg",
             "srt",
         ]
     ),
